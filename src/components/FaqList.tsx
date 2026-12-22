@@ -4,7 +4,7 @@ export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
       {faqs.map((faq) => (
         <details key={faq.q}>
           <summary>{faq.q}</summary>
-          <p className="mt-2">{faq.a}</p>
+          <p className="mt-2 text-[var(--ink-soft)]">{faq.a}</p>
         </details>
       ))}
     </div>

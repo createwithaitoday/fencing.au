@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { colourDisclaimer, colours } from "@/data/colours";
 import { extensionStyles } from "@/data/extensions";
-import { images } from "@/data/images";
-import { cities } from "@/data/locations";
+import { gallery, images } from "@/data/images";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { faqSchema } from "@/lib/schema";
@@ -19,150 +18,344 @@ export const metadata = pageMetadata({
 
 const faqs = [
   {
-    q: "What does Fencing.au specialise in?",
-    a: "Colorbond fencing, Colorbond gates and Colorbond fence extensions.",
+    q: "What services does Fencing.au provide?",
+    a: "Fencing.au specialises in Colorbond fencing, matching Colorbond gates and Colorbond fence extensions. Gates include pedestrian gates, single driveway gates and double driveway gates. Extensions are available in louvre, horizontal slat, lattice and solid sheet.",
   },
   {
-    q: "Which cities are currently served?",
-    a: "Melbourne and Brisbane. Other cities are planned and are not published as active service areas yet.",
+    q: "Which areas do you service?",
+    a: "Fencing.au currently services Melbourne, Victoria and Brisbane, Queensland, including surrounding service areas. Include the suburb with your enquiry so the project can be assessed. Installation is arranged through the local service network.",
   },
   {
-    q: "Can an existing Colorbond fence be made higher?",
-    a: "Often yes, with a 300mm or 600mm louvre, slat, lattice or sheet extension, if the posts and fence are suitable.",
+    q: "What Colorbond colours are available?",
+    a: "Common residential Colorbond colours include Monument, Woodland Grey, Surfmist, Basalt, Dune and Shale Grey, along with other colours in the current range. Screen colours are indicative only. Confirm colour and availability when requesting a quotation.",
+  },
+  {
+    q: "Can I order a matching Colorbond gate?",
+    a: "Yes. Pedestrian gates, single driveway gates and double driveway gates can be quoted to match the fence colour, profile and steel frame. A gate can be included with a new fence or requested for an existing boundary.",
+  },
+  {
+    q: "Can I extend an existing Colorbond fence?",
+    a: "Often yes, if the existing posts, rails and sheets are suitable. Louvre, horizontal slat, lattice and solid sheet extensions can add height to a compatible Colorbond fence. Suitability is confirmed from photographs and the post profile.",
+  },
+  {
+    q: "What extension heights are available?",
+    a: "Fence extensions are available in 300mm and 600mm heights. The right height depends on the existing fence, the required privacy and whether the posts can take the extra load.",
+  },
+  {
+    q: "Can I request supply-only pricing?",
+    a: "Yes. Quotations can be prepared for supply-only products, including extension kits, or for supply and installation. The quote form lets you state which option you need.",
+  },
+  {
+    q: "How do I get a quotation?",
+    a: "Use the quote form to send the product, suburb, measurements and photographs, or call 0421 233 434. The quotation is prepared from those project details.",
   },
 ];
 
+const featuredColours = colours.slice(0, 12);
+
+const colourSwatches: Record<string, string> = {
+  Monument: "#323233",
+  "Woodland Grey": "#4b4c46",
+  Surfmist: "#e4e2d5",
+  Basalt: "#6d6c6e",
+  Dune: "#b1ada3",
+  "Shale Grey": "#bdbfba",
+  Windspray: "#888b8a",
+  "Classic Cream": "#e9dcbf",
+  Paperbark: "#cabb9c",
+  "Pale Eucalypt": "#7c846a",
+  "Cottage Green": "#304c3c",
+  Wilderness: "#2d3c32",
+};
+
+const catalogueCopy: Record<string, { image: string; alt: string; text: string }> = {
+  louvre: {
+    image: "/images/extension-02.webp",
+    alt: "Monument Colorbond fence with louvre extension panels",
+    text: "Angled blades add height while leaving some airflow.",
+  },
+  slat: {
+    image: "/images/extension-15.webp",
+    alt: "Colorbond fence with horizontal slat extension panels",
+    text: "A contemporary horizontal line above the existing sheet.",
+  },
+  lattice: {
+    image: "/images/extension-21.webp",
+    alt: "Colorbond fence and pedestrian gate with lattice extension panels",
+    text: "An open patterned top that keeps more light through the fence.",
+  },
+  sheet: {
+    image: "/images/extension-17.webp",
+    alt: "Tall Monument Colorbond sheet fence beside a contemporary home",
+    text: "Matching Colorbond sheet for a fully private extension.",
+  },
+};
+
 export default function HomePage() {
   return (
-    <>
+    <div className="home">
       <JsonLd data={faqSchema(faqs)} />
-      <section className="border-b border-[var(--line)]">
-        <div className="wrap grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div>
-            <p className="kicker">Melbourne and Brisbane</p>
-            <h1 className="mt-4 max-w-3xl text-5xl md:text-7xl">
-              Australian Colorbond Fencing, Gates & Fence Extensions
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-[var(--ink-soft)]">
-              Explore premium Colorbond fencing, custom gates and innovative fence extension solutions.
-              Request a quotation for supply or installation through our local service network.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/get-a-quote/" className="btn btn-copper">
-                Get a Quote
-              </Link>
-              <a href={`tel:${site.phoneTel}`} className="btn btn-line">
-                Call {site.phoneDisplay}
-              </a>
-            </div>
-          </div>
-          <div className="grid gap-3">
-            <Image
-              src={images.hero.src}
-              alt={images.hero.alt}
-              width={1400}
-              height={1000}
-              priority
-              className="h-[420px] w-full object-cover"
-            />
-            <div className="grid grid-cols-3 gap-3">
-              <Image src={images.louvre.src} alt={images.louvre.alt} width={400} height={280} className="h-28 w-full object-cover" />
-              <Image src={images.gateSingle.src} alt={images.gateSingle.alt} width={400} height={280} className="h-28 w-full object-cover" />
-              <Image src={images.slat.src} alt={images.slat.alt} width={400} height={280} className="h-28 w-full object-cover" />
-            </div>
+
+      <section className="home-hero">
+        <Image
+          src={images.hero.src}
+          alt={images.hero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="home-hero-image"
+        />
+        <div className="home-hero-shade" />
+        <div className="wrap home-hero-content">
+          <p className="home-kicker">Melbourne and Brisbane</p>
+          <h1>
+            <span>Quality Colorbond fencing.</span>
+            <span>Built around your property.</span>
+          </h1>
+          <p className="home-hero-copy">
+            Colorbond fencing, matching gates and innovative fence extension solutions across Melbourne
+            and Brisbane.
+          </p>
+          <div className="home-hero-actions">
+            <Link href="/get-a-quote/" className="btn btn-copper">
+              Get a free quote
+            </Link>
+            <a href={`tel:${site.phoneTel}`} className="btn btn-ghost">
+              Call {site.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="wrap grid gap-6 py-16 md:grid-cols-3">
-        {[
-          { href: "/colorbond-fencing/", num: "01", title: "Colorbond fencing", text: "New boundaries, replacement fences, colours, profiles and heights.", image: images.fenceRun },
-          { href: "/colorbond-gates/", num: "02", title: "Colorbond gates", text: "Pedestrian, single and double gates matched to the fence.", image: images.gateDouble },
-          { href: "/colorbond-fence-extensions/", num: "03", title: "Fence extensions", text: "Louvre, slat, lattice and sheet extensions in 300mm or 600mm.", image: images.lattice },
-        ].map((item) => (
-          <Link key={item.href} href={item.href} className="border border-[var(--line)] bg-[var(--paper)] no-underline">
-            <Image src={item.image.src} alt={item.image.alt} width={800} height={560} className="h-52 w-full object-cover" />
-            <div className="p-5">
-              <p className="kicker">{item.num}</p>
-              <h2 className="mt-2 text-3xl">{item.title}</h2>
-              <p className="mt-2 text-[var(--ink-soft)]">{item.text}</p>
-            </div>
-          </Link>
-        ))}
+      <section className="home-trust" aria-label="Service highlights">
+        <div className="wrap home-trust-grid">
+          <p>Quality Colorbond products</p>
+          <p>Matching gates and extensions</p>
+          <p>Melbourne and Brisbane service</p>
+          <p>Supply and installation enquiries</p>
+        </div>
       </section>
 
-      <section className="bg-[var(--stone-deep)] py-16">
+      <section className="home-section">
         <div className="wrap">
-          <p className="kicker">Extension designs</p>
-          <h2 className="mt-2 text-4xl">Compare the four extension types</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {extensionStyles.map((style) => (
-              <Link key={style.slug} href={`/colorbond-fence-extensions/${style.slug}/`} className="bg-[var(--paper)] no-underline">
-                <Image src={style.image} alt={style.alt} width={700} height={500} className="h-44 w-full object-cover" />
-                <div className="p-4">
-                  <h3 className="text-2xl">{style.name}</h3>
-                  <p className="mt-2 text-sm text-[var(--ink-soft)]">{style.summary}</p>
+          <div className="home-section-head">
+            <p className="kicker">Services</p>
+            <h2>Colorbond fencing, gates and extensions</h2>
+          </div>
+          <div className="home-services">
+            <Link href="/colorbond-fencing/" className="home-service">
+              <div className="home-service-media">
+                <Image src={images.homeFencing.src} alt={images.homeFencing.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+              </div>
+              <div className="home-service-copy">
+                <p className="kicker">01</p>
+                <h3>Colorbond fencing</h3>
+                <p>New boundary fencing, replacement fencing, colour choices, profiles and heights.</p>
+                <span>View fencing</span>
+              </div>
+            </Link>
+            <Link href="/colorbond-gates/" className="home-service home-service-reverse">
+              <div className="home-service-media">
+                <Image src={images.homeGates.src} alt={images.homeGates.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+              </div>
+              <div className="home-service-copy">
+                <p className="kicker">02</p>
+                <h3>Colorbond gates</h3>
+                <p>Pedestrian gates, single driveway gates and double driveway gates.</p>
+                <span>View gates</span>
+              </div>
+            </Link>
+            <Link href="/colorbond-fence-extensions/" className="home-service">
+              <div className="home-service-media">
+                <Image src={images.homeExtensions.src} alt={images.homeExtensions.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+              </div>
+              <div className="home-service-copy">
+                <p className="kicker">03</p>
+                <h3>Fence extensions</h3>
+                <p>Louvre, horizontal slat, lattice and solid sheet extensions.</p>
+                <span>View extensions</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-section-muted">
+        <div className="wrap">
+          <div className="home-section-head">
+            <p className="kicker">Extension catalogue</p>
+            <h2>Four ways to raise an existing Colorbond fence</h2>
+          </div>
+          <div className="home-catalogue">
+            {extensionStyles.map((style) => {
+              const item = catalogueCopy[style.slug];
+              return (
+                <Link key={style.slug} href={`/colorbond-fence-extensions/${style.slug}/`} className="home-catalogue-card">
+                  <div className="home-catalogue-media">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1100px) 25vw, (min-width: 700px) 50vw, 100vw"
+                    />
+                  </div>
+                  <div className="home-catalogue-copy">
+                    <h3>{style.name}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-locations">
+        <Link href="/melbourne/" className="home-location">
+          <Image src={images.melbourne.src} alt={images.melbourne.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+          <div className="home-location-copy">
+            <p className="home-kicker">Victoria</p>
+            <h2>Melbourne</h2>
+            <p>Colorbond fencing, gates and extensions throughout Melbourne and surrounding service areas.</p>
+            <span>Explore Melbourne</span>
+          </div>
+        </Link>
+        <Link href="/brisbane/" className="home-location">
+          <Image src={images.brisbane.src} alt={images.brisbane.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+          <div className="home-location-copy">
+            <p className="home-kicker">Queensland</p>
+            <h2>Brisbane</h2>
+            <p>Colorbond fencing, gates and extensions throughout Brisbane and surrounding service areas.</p>
+            <span>Explore Brisbane</span>
+          </div>
+        </Link>
+      </section>
+
+      <section className="home-section">
+        <div className="wrap home-products">
+          <div>
+            <p className="kicker">Products</p>
+            <h2>Colorbond fencing specified for the property</h2>
+            <p className="home-lead">
+              Fencing.au quotes BlueScope Colorbond fencing, matching gates and extensions. Colour,
+              sheet profile and post type are confirmed for each project.
+            </p>
+            <div className="home-product-photo">
+              <Image
+                src={images.homeProduct.src}
+                alt={images.homeProduct.alt}
+                fill
+                sizes="(min-width: 980px) 40vw, 100vw"
+              />
+            </div>
+            <ul className="home-product-list">
+              <li>
+                <strong>Sheet profiles</strong>
+                Standard/Trimdek and New Style/Zig Zag.
+              </li>
+              <li>
+                <strong>C-post options</strong>
+                Standard and Slimline posts, matched from the existing fence where required.
+              </li>
+              <li>
+                <strong>Extension heights</strong>
+                300mm and 600mm louvre, slat, lattice and solid sheet extensions.
+              </li>
+            </ul>
+            <Link href="/colorbond-fence-colours/" className="btn btn-line">
+              View colours
+            </Link>
+          </div>
+          <div>
+            <div className="home-swatches">
+              {featuredColours.map((colour) => (
+                <div key={colour.name} className="home-swatch">
+                  <span style={{ background: colourSwatches[colour.name] || "#cfcbc3" }} />
+                  <p>{colour.name}</p>
                 </div>
-              </Link>
+              ))}
+            </div>
+            <p className="home-disclaimer">{colourDisclaimer}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-section-muted" id="gallery">
+        <div className="wrap">
+          <div className="home-section-head">
+            <p className="kicker">Gallery</p>
+            <h2>Completed residential fencing, gates and extensions</h2>
+          </div>
+          <div className="home-gallery">
+            {gallery.map((item, index) => (
+              <figure key={`${item.src}-${index}`} className={index === 0 || index === 7 ? "home-gallery-wide" : undefined}>
+                <Image src={item.src} alt={item.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="wrap grid gap-8 py-16 lg:grid-cols-2">
-        <div>
-          <p className="kicker">Melbourne</p>
-          <h2 className="mt-2 text-4xl">{cities.melbourne.h1}</h2>
-          <p className="mt-4">{cities.melbourne.intro}</p>
-          <Link href="/melbourne/" className="btn btn-line mt-6">
-            Melbourne service area
-          </Link>
-        </div>
-        <div>
-          <p className="kicker">Brisbane</p>
-          <h2 className="mt-2 text-4xl">{cities.brisbane.h1}</h2>
-          <p className="mt-4">{cities.brisbane.intro}</p>
-          <Link href="/brisbane/" className="btn btn-line mt-6">
-            Brisbane service area
-          </Link>
-        </div>
-      </section>
-
-      <section className="wrap py-8">
-        <p className="kicker">How it works</p>
-        <h2 className="mt-2 text-4xl">From enquiry to installation</h2>
-        <ol className="mt-8 grid gap-5 md:grid-cols-4">
-          {[
-            ["1", "Choose the product", "Fencing, gates, extensions or a combined package."],
-            ["2", "Send the details", "Suburb, measurements, colour and photographs."],
-            ["3", "Receive a quotation", "The price is prepared from the project, not a generic rate."],
-            ["4", "Installation is arranged", "Suitable work is allocated through the local service network."],
-          ].map(([num, title, text]) => (
-            <li key={num} className="border-t border-[var(--ink)] pt-4">
-              <p className="kicker">{num}</p>
-              <h3 className="mt-2 text-2xl">{title}</h3>
-              <p className="mt-2 text-[var(--ink-soft)]">{text}</p>
+      <section className="home-section">
+        <div className="wrap">
+          <div className="home-section-head">
+            <p className="kicker">How it works</p>
+            <h2>From product choice to installation</h2>
+          </div>
+          <ol className="home-steps">
+            <li>
+              <span>01</span>
+              <h3>Choose your product</h3>
+              <p>Fencing, gates, extensions or a combined package.</p>
             </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="wrap py-16">
-        <p className="kicker">Knowledge centre</p>
-        <h2 className="mt-2 text-4xl">Clear answers before you request a quote</h2>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          <Link href="/knowledge/what-is-colorbond-fencing/">What is Colorbond fencing?</Link>
-          <Link href="/knowledge/extend-existing-colorbond-fence/">Can you extend an existing Colorbond fence?</Link>
-          <Link href="/knowledge/identify-c-post-profile/">How do you identify a C-post profile?</Link>
-          <Link href="/knowledge/300mm-or-600mm-extensions/">What is the difference between 300mm and 600mm extensions?</Link>
+            <li>
+              <span>02</span>
+              <h3>Send your suburb, measurements and photographs</h3>
+              <p>These details let the project be assessed accurately.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Receive your quotation</h3>
+              <p>The price is prepared from the project, not a generic rate.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <h3>Installation is arranged through the local service network</h3>
+              <p>Suitable work is allocated once the quotation is accepted.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section className="wrap pb-16">
-        <h2 className="text-4xl">Frequently asked questions</h2>
-        <FaqList faqs={faqs} />
+      <section className="home-section home-faq">
+        <div className="wrap home-faq-grid">
+          <div>
+            <p className="kicker">FAQ</p>
+            <h2>Answers before you request a quote</h2>
+            <p className="home-lead">
+              Practical information on services, colours, gates, extensions and quotations.
+            </p>
+          </div>
+          <FaqList faqs={faqs} />
+        </div>
       </section>
-      <CtaBand />
-    </>
+
+      <section className="home-close">
+        <Image src={images.closing.src} alt={images.closing.alt} fill sizes="100vw" className="home-close-image" />
+        <div className="home-close-shade" />
+        <div className="wrap home-close-content">
+          <h2>Let&apos;s get your fencing project started.</h2>
+          <p>Tell us what you need, where the project is located and your preferred fencing style.</p>
+          <div className="home-hero-actions">
+            <Link href="/get-a-quote/" className="btn btn-copper">
+              Request a quote
+            </Link>
+            <a href={`tel:${site.phoneTel}`} className="btn btn-ghost">
+              {site.phoneDisplay}
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
