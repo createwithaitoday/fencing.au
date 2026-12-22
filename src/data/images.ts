@@ -1,19 +1,19 @@
 export const images = {
   hero: {
-    src: "/images/fence-01.webp",
-    alt: "Colorbond boundary fence beside a contemporary Australian home",
+    src: "/images/fence-04.webp",
+    alt: "Completed Colorbond boundary fence with lattice top in front of a brick home",
   },
   fenceDetail: {
     src: "/images/hero-colorbond-fence.webp",
     alt: "Close view of Colorbond fence sheeting, posts and rail",
   },
   fenceRun: {
-    src: "/images/fence-02.webp",
-    alt: "Dark Colorbond fence along a residential boundary",
+    src: "/images/fence-07.webp",
+    alt: "Cream Colorbond fence along a landscaped residential boundary",
   },
   fenceSide: {
-    src: "/images/fence-03.webp",
-    alt: "Colorbond side boundary fence beside a brick home",
+    src: "/images/fence-10.webp",
+    alt: "Colorbond side fence and matching gate beside a brick home",
   },
   latticeTop: {
     src: "/images/fence-04.webp",
@@ -32,8 +32,12 @@ export const images = {
     alt: "Colorbond pedestrian gate matching the adjoining fence sheets",
   },
   gateDouble: {
+    src: "/images/gate-double-04.webp",
+    alt: "Cream Colorbond double driveway gates on a residential driveway",
+  },
+  gateMonument: {
     src: "/images/gate-double-03.webp",
-    alt: "Colorbond double gate beside a contemporary home",
+    alt: "Monument Colorbond double gate beside a contemporary home",
   },
   louvre: {
     src: "/images/extension-02.webp",
@@ -55,20 +59,72 @@ export const images = {
     src: "/images/extension-01.webp",
     alt: "Join detail on a Colorbond fence extension post",
   },
+  melbourne: {
+    src: "/images/fence-09.webp",
+    alt: "Residential Colorbond fencing with lattice top in front of a brick home",
+  },
+  brisbane: {
+    src: "/images/fence-10.webp",
+    alt: "Residential Colorbond side fence and matching gate beside a brick home",
+  },
+  closing: {
+    src: "/images/extension-06.webp",
+    alt: "Stepped Monument Colorbond fence along a landscaped residential garden",
+  },
+  homeFencing: {
+    src: "/images/fence-01.webp",
+    alt: "Cream Colorbond boundary fence beside a contemporary brick home",
+  },
+  homeGates: {
+    src: "/images/gate-double-04.webp",
+    alt: "Cream Colorbond double driveway gates on a residential driveway",
+  },
+  homeExtensions: {
+    src: "/images/extension-02.webp",
+    alt: "Monument Colorbond fence with louvre extension panels and matching gates",
+  },
+  homeProduct: {
+    src: "/images/hero-colorbond-fence.webp",
+    alt: "Close view of Colorbond fence sheeting, posts and rail",
+  },
 } as const;
 
 export const gallery = [
-  images.hero,
-  images.fenceRun,
-  images.fenceSide,
+  images.homeFencing,
   images.latticeTop,
+  images.melbourne,
+  images.brisbane,
+  images.gateDouble,
+  images.gateLattice,
+  {
+    src: "/images/gate-single-04.webp",
+    alt: "Monument Colorbond pedestrian gate beside a brick wall",
+  },
   images.louvre,
   images.slat,
-  images.lattice,
-  images.sheet,
-  images.gateSingle,
-  images.gateLattice,
-  images.gateDouble,
-  images.paleFence,
-  images.fenceDetail,
+  {
+    src: "/images/extension-21.webp",
+    alt: "Colorbond pedestrian gate with lattice extension beside a brick home",
+  },
+  {
+    src: "/images/extension-17.webp",
+    alt: "Tall Monument Colorbond fence run beside a contemporary home",
+  },
+  images.closing,
+  {
+    src: "/images/extension-19.webp",
+    alt: "Monument Colorbond fence with a matching height extension",
+  },
+  {
+    src: "/images/extension-08.webp",
+    alt: "Stepped Monument Colorbond fence following a sloping residential boundary",
+  },
+  {
+    src: "/images/extension-04.webp",
+    alt: "Long Colorbond fence run with lattice extension panels",
+  },
+  {
+    src: "/images/fence-06.webp",
+    alt: "Long Colorbond fence run through a planted residential garden",
+  },
 ];

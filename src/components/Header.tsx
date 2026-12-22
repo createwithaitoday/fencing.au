@@ -32,77 +32,94 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[rgba(242,239,232,0.94)] backdrop-blur">
-      <div className="wrap flex items-center justify-between gap-4 py-3">
-        <Link href="/" className="display text-2xl tracking-tight no-underline">
+    <header className="site-header">
+      <div className="wrap site-header-bar">
+        <Link href="/" className="site-logo">
           Fencing.au
         </Link>
-        <nav className="hidden items-center gap-5 text-sm lg:flex" aria-label="Primary">
-          <Link href="/">Home</Link>
-          <details className="relative">
-            <summary className="cursor-pointer list-none">Colorbond Fencing</summary>
-            <div className="absolute left-0 mt-3 min-w-56 border border-[var(--line)] bg-[var(--paper)] p-3 shadow-sm">
+        <nav className="site-nav" aria-label="Primary">
+          <div className="site-nav-group">
+            <Link href="/colorbond-fencing/">Colorbond Fencing</Link>
+            <div className="site-nav-menu">
               {fencingLinks.map(([label, href]) => (
-                <Link key={href} href={href} className="block py-1">
+                <Link key={href} href={href}>
                   {label}
                 </Link>
               ))}
             </div>
-          </details>
-          <details className="relative">
-            <summary className="cursor-pointer list-none">Colorbond Gates</summary>
-            <div className="absolute left-0 mt-3 min-w-56 border border-[var(--line)] bg-[var(--paper)] p-3 shadow-sm">
+          </div>
+          <div className="site-nav-group">
+            <Link href="/colorbond-gates/">Colorbond Gates</Link>
+            <div className="site-nav-menu">
               {gateLinks.map(([label, href]) => (
-                <Link key={href} href={href} className="block py-1">
+                <Link key={href} href={href}>
                   {label}
                 </Link>
               ))}
             </div>
-          </details>
-          <details className="relative">
-            <summary className="cursor-pointer list-none">Fence Extensions</summary>
-            <div className="absolute left-0 mt-3 min-w-56 border border-[var(--line)] bg-[var(--paper)] p-3 shadow-sm">
+          </div>
+          <div className="site-nav-group">
+            <Link href="/colorbond-fence-extensions/">Fence Extensions</Link>
+            <div className="site-nav-menu">
               {extensionLinks.map(([label, href]) => (
-                <Link key={href} href={href} className="block py-1">
+                <Link key={href} href={href}>
                   {label}
                 </Link>
               ))}
             </div>
-          </details>
+          </div>
           <Link href="/melbourne/">Melbourne</Link>
           <Link href="/brisbane/">Brisbane</Link>
           <Link href="/about/">About</Link>
           <Link href="/contact/">Contact</Link>
         </nav>
-        <div className="hidden items-center gap-3 lg:flex">
-          <a href={`tel:${site.phoneTel}`} className="text-sm font-semibold">
+        <div className="site-header-actions">
+          <a href={`tel:${site.phoneTel}`} className="site-phone">
             {site.phoneDisplay}
           </a>
           <Link href="/get-a-quote/" className="btn btn-copper">
             Get a Quote
           </Link>
         </div>
-        <button
-          className="btn btn-line lg:hidden"
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          Menu
-        </button>
+        <div className="site-header-mobile">
+          <a href={`tel:${site.phoneTel}`} className="site-phone">
+            {site.phoneDisplay}
+          </a>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
       {open ? (
-        <div className="border-t border-[var(--line)] bg-[var(--paper)] lg:hidden">
-          <div className="wrap grid gap-2 py-4 text-sm">
-            <Link href="/" onClick={() => setOpen(false)}>Home</Link>
-            <Link href="/colorbond-fencing/" onClick={() => setOpen(false)}>Colorbond Fencing</Link>
-            <Link href="/colorbond-gates/" onClick={() => setOpen(false)}>Colorbond Gates</Link>
-            <Link href="/colorbond-fence-extensions/" onClick={() => setOpen(false)}>Fence Extensions</Link>
-            <Link href="/melbourne/" onClick={() => setOpen(false)}>Melbourne</Link>
-            <Link href="/brisbane/" onClick={() => setOpen(false)}>Brisbane</Link>
-            <Link href="/about/" onClick={() => setOpen(false)}>About</Link>
-            <Link href="/contact/" onClick={() => setOpen(false)}>Contact</Link>
-            <Link href="/knowledge/" onClick={() => setOpen(false)}>Knowledge centre</Link>
+        <div id="mobile-nav" className="site-mobile-panel">
+          <div className="wrap site-mobile-links">
+            <Link href="/colorbond-fencing/" onClick={() => setOpen(false)}>
+              Colorbond Fencing
+            </Link>
+            <Link href="/colorbond-gates/" onClick={() => setOpen(false)}>
+              Colorbond Gates
+            </Link>
+            <Link href="/colorbond-fence-extensions/" onClick={() => setOpen(false)}>
+              Fence Extensions
+            </Link>
+            <Link href="/melbourne/" onClick={() => setOpen(false)}>
+              Melbourne
+            </Link>
+            <Link href="/brisbane/" onClick={() => setOpen(false)}>
+              Brisbane
+            </Link>
+            <Link href="/about/" onClick={() => setOpen(false)}>
+              About
+            </Link>
+            <Link href="/contact/" onClick={() => setOpen(false)}>
+              Contact
+            </Link>
             <a href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
             <Link href="/get-a-quote/" className="btn btn-copper" onClick={() => setOpen(false)}>
               Get a Quote
