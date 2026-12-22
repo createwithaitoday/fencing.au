@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --stone: #f2efe8;
+  --stone-deep: #e8e5dd;
+  --ink: #172b35;
+  --ink-soft: #2a414c;
+  --copper: #c87543;
+  --copper-dark: #a85d32;
+  --eucalyptus: #82948a;
+  --line: rgba(23, 43, 53, 0.14);
+  --paper: #f7f5f0;
+}
+
+@theme inline {
+  --color-stone: var(--stone);
+  --color-stone-deep: var(--stone-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-copper: var(--copper);
+  --color-copper-dark: var(--copper-dark);
+  --color-eucalyptus: var(--eucalyptus);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-weight: 520;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper-dark);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.btn-copper {
+  background: var(--copper);
+  color: #fff;
+}
+
+.btn-copper:hover {
+  background: var(--copper-dark);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: #f7f5f0;
+}
+
+.btn-ink:hover {
+  background: #0f1d24;
+}
+
+.btn-ghost {
+  border-color: rgba(247, 245, 240, 0.45);
+  color: #f7f5f0;
+}
+
+.btn-line {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.prose-site p {
+  margin: 0 0 1rem;
+}
+
+.prose-site h2,
+.prose-site h3 {
+  margin: 2rem 0 0.75rem;
+}
+
+.prose-site ul {
+  margin: 0 0 1rem 1.1rem;
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
+
+.sticky-quote {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+}
+
+@media (min-width: 900px) {
+  .sticky-quote {
+    display: none;
+  }
+}
