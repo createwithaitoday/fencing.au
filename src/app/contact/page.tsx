@@ -23,7 +23,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <p className="kicker">Contact</p>
           <h1 className="mt-3 text-5xl">Talk to Fencing.au</h1>
           <p className="mt-4">
-            Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a> or {site.phoneInternational}.
+            Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
           </p>
           {site.emails.map((email) => (
             <p key={email.address} className="mt-2">
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           ))}
           <p className="mt-4">{licenceText()}</p>
           <p className="mt-4">
-            Current service areas are Sydney, Melbourne and Brisbane. Fencing.au does not publish a street address or a local office in every suburb.
+            Current service areas are Melbourne, Brisbane and Sydney. Fencing.au does not publish a street address or a local office in every suburb.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/contact/?mode=quick" className={`btn ${detailed ? "btn-line" : "btn-copper"}`}>

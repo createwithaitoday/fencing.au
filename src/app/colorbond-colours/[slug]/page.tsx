@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!colour) return {};
   return pageMetadata({
     title: `${colour.name} Colorbond Fencing Colour`,
-    description: `${colour.summary} Compare official names, supplier terms and fencing uses for Sydney, Melbourne and Brisbane.`,
+    description: `${colour.summary} Compare official names, supplier terms and fencing uses for Melbourne, Brisbane and Sydney.`,
     path: `/colorbond-colours/${colour.slug}/`,
   });
 }
@@ -72,7 +72,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Image src="/images/hero/lattice-street.webp" alt="Completed Colorbond boundary fence" width={700} height={500} className="h-48 w-full object-cover" />
         </div>
         <p>{colourDisclaimer}</p>
-        <h2>Enquire in Sydney, Melbourne or Brisbane</h2>
+        <h2>Enquire in Melbourne, Brisbane or Sydney</h2>
         <p>
           Request a quotation or <Link href="/book-site-inspection/">book a free site inspection</Link> for a {colour.name} fence, gate or extension.
         </p>

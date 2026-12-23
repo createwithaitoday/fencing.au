@@ -17,9 +17,9 @@ export const pages: ContentPage[] = [
     path: "/about/",
     title: "About",
     description:
-      "Fencing.au is a centrally managed Australian Colorbond fencing business for Sydney, Melbourne and Brisbane, arranging quotations and installation through an approved local network.",
+      "Fencing.au is a centrally managed Australian Colorbond fencing business for Melbourne, Brisbane and Sydney, arranging quotations and installation through an approved local network.",
     kicker: "Business",
-    h1: "A national Colorbond specialist for Sydney, Melbourne and Brisbane",
+    h1: "A national Colorbond specialist for Melbourne, Brisbane and Sydney",
     answer:
       "Fencing.au specialises in Colorbond fencing, Colorbond gates and Colorbond fence extensions. Enquiries are managed centrally, quotations are prepared from project details, and installation is arranged through approved local subcontractors.",
     image: "/images/fence-01.webp",
@@ -50,14 +50,14 @@ export const pages: ContentPage[] = [
     faqs: [
       {
         q: "Which cities are currently served?",
-        a: "Sydney, Melbourne and Brisbane are the current service markets. Other Australian cities are planned for later expansion and are not published as active service areas yet.",
+        a: "Melbourne, Brisbane and Sydney are the current service markets. Other Australian cities are planned for later expansion and are not published as active service areas yet.",
       },
     ],
     links: [
       { label: "Locations", href: "/locations/" },
-      { label: "Sydney", href: "/sydney/" },
       { label: "Melbourne", href: "/melbourne/" },
       { label: "Brisbane", href: "/brisbane/" },
+      { label: "Sydney", href: "/sydney/" },
       { label: "Get a quote", href: "/get-a-quote/" },
     ],
   },
@@ -65,7 +65,7 @@ export const pages: ContentPage[] = [
     path: "/colorbond-fencing/",
     title: "Colorbond Fencing",
     description:
-      "Colorbond fencing for residential boundaries, including new fences, replacement, colours, profiles and heights. Request a Sydney, Melbourne or Brisbane quotation.",
+      "Colorbond fencing for residential boundaries, including new fences, replacement, colours, profiles and heights. Request a Melbourne, Brisbane or Sydney quotation.",
     kicker: "Colorbond fencing",
     h1: "Colorbond fencing for Australian residential boundaries",
     answer:
@@ -103,9 +103,9 @@ export const pages: ContentPage[] = [
       { label: "Replacement", href: "/colorbond-fence-replacement/" },
       { label: "Prices", href: "/colorbond-fence-prices/" },
       { label: "Colours", href: "/colorbond-fence-colours/" },
-      { label: "Sydney", href: "/sydney/colorbond-fencing/" },
       { label: "Melbourne", href: "/melbourne/colorbond-fencing/" },
       { label: "Brisbane", href: "/brisbane/colorbond-fencing/" },
+      { label: "Sydney", href: "/sydney/colorbond-fencing/" },
     ],
   },
   {

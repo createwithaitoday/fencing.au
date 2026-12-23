@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Get a Quote",
-  description: "Request a Colorbond fencing, gate or fence extension quotation for Sydney, Melbourne or Brisbane.",
+  description: "Request a Colorbond fencing, gate or fence extension quotation for Melbourne, Brisbane or Sydney.",
   path: "/get-a-quote/",
 });
 

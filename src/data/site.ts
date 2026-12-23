@@ -13,9 +13,9 @@ export const site = {
     { label: "Fence extensions", address: "extensions@fencing.au" },
     { label: "Gates", address: "gates@fencing.au" },
     { label: "Colours", address: "colours@fencing.au" },
-    { label: "Sydney", address: "sydney@fencing.au" },
     { label: "Melbourne", address: "melbourne@fencing.au" },
     { label: "Brisbane", address: "brisbane@fencing.au" },
+    { label: "Sydney", address: "sydney@fencing.au" },
     { label: "Information", address: "info@fencing.au" },
     { label: "Sales", address: "sales@fencing.au" },
   ],
@@ -24,8 +24,10 @@ export const site = {
   abn: "76 612 245 594",
   tagline: "Australian Colorbond fencing, gates and fence extensions",
   description:
-    "Fencing.au supplies and arranges installation of Colorbond fencing, matching gates and fence extensions for Sydney, Melbourne and Brisbane properties, with quotations prepared from project details and photographs.",
-  markets: ["Sydney", "Melbourne", "Brisbane"] as const,
+    "Fencing.au supplies and arranges installation of Colorbond fencing, matching gates and fence extensions for Melbourne, Brisbane and Sydney properties, with quotations prepared from project details and photographs.",
+  markets: ["Melbourne", "Brisbane", "Sydney"] as const,
+  marketList: "Melbourne, Brisbane and Sydney",
+  marketChoice: "Melbourne, Brisbane or Sydney",
   futureMarkets: ["Adelaide", "Perth", "Canberra", "Gold Coast", "Newcastle", "Wollongong"],
   services: ["Colorbond fencing", "Colorbond gates", "Colorbond fence extensions"],
 } as const;
@@ -38,19 +40,23 @@ export function licenceText() {
   return `${site.licenceLabel}: ${site.licenceNsw}`;
 }
 
+function emailByAddress(address: string) {
+  return site.emails.find((email) => email.address === address) || site.emails[0];
+}
+
 export function emailForPath(path: string) {
   const value = path.toLowerCase();
-  if (value.includes("extension")) return site.emails[4];
-  if (value.includes("gate")) return site.emails[5];
-  if (value.includes("colour")) return site.emails[6];
-  if (value.includes("quote")) return site.emails[2];
-  if (value.includes("inspection") || value.includes("book-site")) return site.emails[3];
-  if (value.includes("melbourne") || value.includes("/vic")) return site.emails[8];
-  if (value.includes("brisbane") || value.includes("/qld")) return site.emails[9];
-  if (value.includes("sydney") || value.includes("/nsw")) return site.emails[7];
-  if (value.includes("contact")) return site.emails[1];
+  if (value.includes("extension")) return emailByAddress("extensions@fencing.au");
+  if (value.includes("gate")) return emailByAddress("gates@fencing.au");
+  if (value.includes("colour")) return emailByAddress("colours@fencing.au");
+  if (value.includes("quote")) return emailByAddress("quotes@fencing.au");
+  if (value.includes("inspection") || value.includes("book-site")) return emailByAddress("inspections@fencing.au");
+  if (value.includes("melbourne") || value.includes("/vic")) return emailByAddress("melbourne@fencing.au");
+  if (value.includes("brisbane") || value.includes("/qld")) return emailByAddress("brisbane@fencing.au");
+  if (value.includes("sydney") || value.includes("/nsw")) return emailByAddress("sydney@fencing.au");
+  if (value.includes("contact")) return emailByAddress("contact@fencing.au");
   if (value.includes("about") || value.includes("knowledge") || value.includes("privacy") || value.includes("terms")) {
-    return site.emails[10];
+    return emailByAddress("info@fencing.au");
   }
-  return site.emails[0];
+  return emailByAddress("enquiries@fencing.au");
 }

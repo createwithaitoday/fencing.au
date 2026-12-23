@@ -16,7 +16,7 @@ export const images = {
     alt: "Colorbond side fence and matching gate beside a brick home",
   },
   latticeTop: {
-    src: "/images/fence-04.webp",
+    src: "/images/extension-20.webp",
     alt: "Colorbond fence with a lattice extension above the sheet",
   },
   paleFence: {
@@ -44,7 +44,7 @@ export const images = {
     alt: "Colorbond fence with louvre extension panels above the sheet",
   },
   slat: {
-    src: "/images/extension-15.webp",
+    src: "/images/slat-extension-catalogue.webp",
     alt: "Colorbond fence with horizontal slat extension panels",
   },
   lattice: {
@@ -60,8 +60,8 @@ export const images = {
     alt: "Join detail on a Colorbond fence extension post",
   },
   sydney: {
-    src: "/images/fence-04.webp",
-    alt: "Completed Colorbond boundary fence with lattice top in front of a brick home",
+    src: "/images/fence-07.webp",
+    alt: "Completed cream Colorbond boundary fence beside a landscaped residential garden",
   },
   melbourne: {
     src: "/images/fence-09.webp",
@@ -84,8 +84,8 @@ export const images = {
     alt: "Cream Colorbond double driveway gates on a residential driveway",
   },
   homeExtensions: {
-    src: "/images/extension-02.webp",
-    alt: "Monument Colorbond fence with louvre extension panels and matching gates",
+    src: "/images/home-extensions.webp",
+    alt: "Colorbond side fence and matching gate beside a brick home",
   },
   homeProduct: {
     src: "/images/hero-colorbond-fence.webp",

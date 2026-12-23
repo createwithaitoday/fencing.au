@@ -68,7 +68,7 @@ export default function Page() {
           <p>One kit covers one panel. Standard panel length is {extensionFacts.standardLength}. Extended panel length is {extensionFacts.extendedLength}. Shorter bays are cut down.</p>
           <div className="my-6 grid gap-4 md:grid-cols-2">
             <Image src="/images/extension-01.webp" alt="Colorbond fence extension post join detail" width={900} height={640} className="h-72 w-full object-cover" />
-            <Image src="/images/extension-15.webp" alt="Installed Colorbond fence with horizontal slat extension" width={900} height={640} className="h-72 w-full object-cover" />
+            <Image src="/images/slat-extension-catalogue.webp" alt="Installed Colorbond fence with horizontal slat extension" width={900} height={640} className="h-72 w-full object-cover" />
           </div>
           <h2>Heights, lengths and kit contents</h2>
           <table className="site-table">

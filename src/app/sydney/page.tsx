@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Locations", path: "/locations/" }, { name: "Sydney", path: "/sydney/" }]} />
-      <PageHero kicker="Sydney" title={city.h1} text={`${city.intro} ${counts.sydney} verified suburbs and localities are now listed across Greater Sydney and surrounding NSW service areas.`} image="/images/fence-04.webp" alt="Colorbond fence for a Sydney quotation" />
+      <PageHero kicker="Sydney" title={city.h1} text={`${city.intro} ${counts.sydney} verified suburbs and localities are now listed across Greater Sydney and surrounding NSW service areas.`} image="/images/fence-07.webp" alt="Colorbond fence for a Sydney quotation" />
       <section className="wrap page-section">
         <div className="flex flex-wrap gap-3">
           <Link href="/sydney/colorbond-fencing/" className="btn btn-copper">Colorbond fencing</Link>

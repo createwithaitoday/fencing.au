@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { availableSlots, listBookings, saveBooking } from "@/lib/bookings";
+import { availableDays, saveBooking } from "@/lib/bookings";
 
 const hits = new Map<string, { count: number; reset: number }>();
 const allowed = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
@@ -17,9 +17,8 @@ function rateLimit(ip: string) {
 }
 
 export async function GET(request: NextRequest) {
-  const area = request.nextUrl.searchParams.get("area") || "Sydney";
-  const bookings = await listBookings();
-  return NextResponse.json({ slots: availableSlots(area, bookings) });
+  const area = request.nextUrl.searchParams.get("area") || "Melbourne";
+  return NextResponse.json(availableDays(area));
 }
 
 export async function POST(request: NextRequest) {
@@ -66,7 +65,7 @@ export async function POST(request: NextRequest) {
         from: process.env.SMTP_FROM || process.env.SMTP_USER,
         to: fields.email,
         subject: `Fencing.au inspection ${booking.reference}`,
-        text: `Your free site inspection request ${booking.reference} is booked for ${fields.date} at ${fields.time}. An inspection does not automatically constitute a formal quotation.`,
+        text: `Your free site inspection request ${booking.reference} has been received. Preferred days: ${fields.date}. We will attend at the next available opportunity and do not allocate a set appointment time. An inspection does not automatically constitute a formal quotation.`,
       });
     }
     return NextResponse.json({ ok: true, reference: booking.reference, date: fields.date, time: fields.time, area: fields.area });

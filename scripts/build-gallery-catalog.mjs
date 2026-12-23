@@ -3,7 +3,7 @@ import path from "node:path";
 
 const dir = path.join(process.cwd(), "public", "images", "gallery");
 const files = readdirSync(dir).filter((name) => name.endsWith(".webp"));
-const skip = /laser-cut|timber|pool|logo|kitinsegments|happy|mascot|aluminium-slat|colorbond-fence-8|colorbond-fence-94|colorbond-fence-88|colorbond-fence-78/;
+const skip = /laser-cut|timber|pool|logo|kitinsegments|happy|mascot|aluminium-slat|colorbond-fence-8|colorbond-fence-94|colorbond-fence-88|colorbond-fence-78|fence-04/;
 
 function categories(name) {
   const cats = ["Completed projects", "Residential fencing"];

@@ -35,8 +35,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Installation",
     h1: "Colorbond fence extension installation",
     text: "Installation fits the post extensions over compatible existing posts, then the rail and insert. The fence usually does not need to be pulled apart, provided the existing structure is suitable.",
-    image: "/images/extension-15.webp",
-    alt: "Installed Colorbond fence extension",
+    image: "/images/slat-extension-catalogue.webp",
+    alt: "Installed Colorbond fence with horizontal slat extension",
   },
   "post-profiles": {
     title: "Identify a Colorbond C-Post Profile",
@@ -70,8 +70,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Pricing",
     h1: "Colorbond fence extension pricing",
     text: "Supply-only catalogue starting prices are published for one panel kit. They are not an installed quotation. Freight, profile, colour, length and installation can change the final figure.",
-    image: "/images/extension-15.webp",
-    alt: "Installed Colorbond fence extension",
+    image: "/images/slat-extension-catalogue.webp",
+    alt: "Installed Colorbond fence with horizontal slat extension",
   },
   faqs: {
     title: "Colorbond Fence Extension FAQs",
