@@ -350,13 +350,12 @@ img {
 .site-nav {
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  width: 100%;
+  gap: 0.7rem;
   min-height: 3.1rem;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   flex-wrap: nowrap;
 }
@@ -1099,6 +1098,14 @@ body {
   .home-trust-grid p + p {
     padding-left: 1.4rem;
     border-left: 1px solid rgba(23, 43, 53, 0.12);
+  }
+}
+
+@media (min-width: 980px) and (max-width: 1199px) {
+  .site-nav {
+    gap: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
   }
 }
 
