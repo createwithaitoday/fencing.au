@@ -7,7 +7,7 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { images } from "@/data/images";
-import { getCity, getSuburb, relatedSuburbs } from "@/data/locations";
+import { getCity, getSuburb, relatedSuburbs, type CitySlug } from "@/data/locations";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -30,7 +30,7 @@ const servicePages = {
   },
 } as const;
 
-export function citySlugParams(citySlug: "melbourne" | "brisbane") {
+export function citySlugParams(citySlug: CitySlug) {
   const city = getCity(citySlug);
   return [
     ...Object.keys(servicePages).map((slug) => ({ slug })),
@@ -38,7 +38,7 @@ export function citySlugParams(citySlug: "melbourne" | "brisbane") {
   ];
 }
 
-export function citySlugMetadata(citySlug: "melbourne" | "brisbane", slug: string) {
+export function citySlugMetadata(citySlug: CitySlug, slug: string) {
   const city = getCity(citySlug);
   if (!city) return {};
   const service = servicePages[slug as keyof typeof servicePages];
@@ -59,7 +59,7 @@ export function citySlugMetadata(citySlug: "melbourne" | "brisbane", slug: strin
   });
 }
 
-export function CitySlugPage({ citySlug, slug }: { citySlug: "melbourne" | "brisbane"; slug: string }) {
+export function CitySlugPage({ citySlug, slug }: { citySlug: CitySlug; slug: string }) {
   const city = getCity(citySlug);
   if (!city) notFound();
   const service = servicePages[slug as keyof typeof servicePages];

@@ -12,7 +12,7 @@ import { faqSchema } from "@/lib/schema";
 export const metadata = pageMetadata({
   title: "Australian Colorbond Fencing, Gates and Fence Extensions | Fencing.au",
   description:
-    "Explore Colorbond fencing, custom gates and fence extensions. Request a quotation for supply or installation in Melbourne and Brisbane.",
+    "Explore Colorbond fencing, custom gates and fence extensions. Request a quotation for supply or installation in Sydney, Melbourne and Brisbane.",
   path: "/",
 });
 
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Which areas do you service?",
-    a: "Fencing.au currently services Melbourne, Victoria and Brisbane, Queensland, including surrounding service areas. Include the suburb with your enquiry so the project can be assessed. Installation is arranged through the local service network.",
+    a: "Fencing.au currently services Sydney, New South Wales, Melbourne, Victoria and Brisbane, Queensland, including surrounding service areas. Include the suburb with your enquiry so the project can be assessed. Installation is arranged through the local service network.",
   },
   {
     q: "What Colorbond colours are available?",
@@ -107,18 +107,27 @@ export default function HomePage() {
         />
         <div className="home-hero-shade" />
         <div className="wrap home-hero-content">
-          <p className="home-kicker">Melbourne and Brisbane</p>
-          <h1>
-            <span>Quality Colorbond fencing.</span>
-            <span>Built around your property.</span>
-          </h1>
+          <p className="home-kicker">Sydney, Melbourne and Brisbane</p>
+          <h1>Colorbond Fencing Specialists</h1>
+          <div className="home-hero-services">
+            <Link href="/colorbond-fencing/">Colorbond Fencing</Link>
+            <Link href="/colorbond-gates/">Colorbond Gates</Link>
+            <Link href="/colorbond-fence-extensions/">Fence Extensions</Link>
+          </div>
           <p className="home-hero-copy">
-            Colorbond fencing, matching gates and innovative fence extension solutions across Melbourne
-            and Brisbane.
+            Colorbond fencing, matching gates and fence extensions for residential boundaries.
+            Request a quotation from the suburb, measurements and photographs.
+          </p>
+          <p className="home-hero-phone">
+            Free measure and quote
+            <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
           </p>
           <div className="home-hero-actions">
             <Link href="/get-a-quote/" className="btn btn-copper">
-              Get a free quote
+              Get free quote
+            </Link>
+            <Link href="/locations/" className="btn btn-ghost">
+              View locations
             </Link>
             <a href={`tel:${site.phoneTel}`} className="btn btn-ghost">
               Call {site.phoneDisplay}
@@ -131,7 +140,7 @@ export default function HomePage() {
         <div className="wrap home-trust-grid">
           <p>Quality Colorbond products</p>
           <p>Matching gates and extensions</p>
-          <p>Melbourne and Brisbane service</p>
+          <p>Sydney, Melbourne and Brisbane</p>
           <p>Supply and installation enquiries</p>
         </div>
       </section>
@@ -211,8 +220,17 @@ export default function HomePage() {
       </section>
 
       <section className="home-locations">
+        <Link href="/sydney/" className="home-location">
+          <Image src={images.sydney.src} alt={images.sydney.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
+          <div className="home-location-copy">
+            <p className="home-kicker">New South Wales</p>
+            <h2>Sydney</h2>
+            <p>Colorbond fencing, gates and extensions across Greater Sydney suburbs.</p>
+            <span>Explore Sydney</span>
+          </div>
+        </Link>
         <Link href="/melbourne/" className="home-location">
-          <Image src={images.melbourne.src} alt={images.melbourne.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+          <Image src={images.melbourne.src} alt={images.melbourne.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
           <div className="home-location-copy">
             <p className="home-kicker">Victoria</p>
             <h2>Melbourne</h2>
@@ -221,7 +239,7 @@ export default function HomePage() {
           </div>
         </Link>
         <Link href="/brisbane/" className="home-location">
-          <Image src={images.brisbane.src} alt={images.brisbane.alt} fill sizes="(min-width: 900px) 50vw, 100vw" />
+          <Image src={images.brisbane.src} alt={images.brisbane.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
           <div className="home-location-copy">
             <p className="home-kicker">Queensland</p>
             <h2>Brisbane</h2>
