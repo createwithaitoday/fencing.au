@@ -47,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ market: strin
       />
       <section className="wrap page-section">
         <LocationFinder
+          defaultState={market === "melbourne" ? "VIC" : market === "brisbane" ? "QLD" : "NSW"}
           suburbCount={counts[market as keyof typeof counts]}
           councils={councils.map((council) => ({
             slug: council.slug,

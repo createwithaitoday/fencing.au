@@ -1,5 +1,6 @@
 import { BookingWizard } from "@/components/BookingWizard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageEmail } from "@/components/PageEmail";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function Page() {
           <h1 className="mt-3 text-5xl">Book a free site inspection</h1>
           <p className="mt-4">Choose a Sydney, Melbourne or Brisbane appointment. The inspection is free and does not automatically constitute a formal quotation or guarantee of installation availability.</p>
           <p className="mt-4">Prefer to talk? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.</p>
+          <PageEmail path="/book-site-inspection/" />
         </div>
         <BookingWizard />
       </section>

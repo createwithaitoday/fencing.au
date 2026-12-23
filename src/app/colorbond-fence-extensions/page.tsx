@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
 import { extensionFacts, extensionStyles, postProfiles } from "@/data/extensions";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
   title: "Colorbond Fence Extensions",
   description: "Add 300mm or 600mm to a suitable existing Colorbond fence with louvre, slat, lattice or sheet extensions.",
   path: "/colorbond-fence-extensions/",
-  image: "/images/extension-02.webp",
+  image: "/images/hero/louvre-extension.webp",
 });
 
 const faqs = [
@@ -38,9 +39,12 @@ export default function Page() {
         kicker="Fence extensions"
         title="Colorbond fence extensions for extra height and privacy"
         text="A 300mm or 600mm extension can add privacy to a suitable existing Colorbond fence. The post extension is made to fit over a compatible C-post. Suitability is confirmed from the post profile, rails, sheets and fence condition."
-        image="/images/extension-02.webp"
-        alt="Colorbond fence with louvre extension panels"
+        image="/images/hero/louvre-extension.webp"
+        alt="Colorbond fence with louvre extension panels along a paved residential path"
       />
+      <div className="wrap pt-6">
+        <PageEmail path="/colorbond-fence-extensions/" />
+      </div>
       <section className="wrap page-section">
         <h2 className="text-4xl">Four extension designs</h2>
         <div className="home-catalogue mt-8">

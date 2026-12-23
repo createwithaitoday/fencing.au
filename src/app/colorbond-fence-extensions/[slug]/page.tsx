@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
+import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
 import { extensionFacts, extensionStyles, postProfiles } from "@/data/extensions";
 import { pageMetadata } from "@/lib/seo";
@@ -122,6 +123,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         ]}
       />
       <PageHero kicker="Fence extensions" title={title} text={text} image={image} alt={alt} />
+      <div className="wrap pt-6">
+        <PageEmail path={`/colorbond-fence-extensions/${slug}/`} />
+      </div>
       <article className="wrap prose-site page-section">
         {style ? (
           <>

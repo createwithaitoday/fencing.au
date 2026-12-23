@@ -42,8 +42,8 @@ export const pages: ContentPage[] = [
       {
         heading: "Business credentials",
         body: [
-          "NSW Fencing Licence: 269038C. This licence is a New South Wales credential and is not presented as a Victorian or Queensland licence.",
-          "ABN 76 612 245 594. Enquiries can be sent to fencingsydney@gmail.com or colorbondfenceextensions@gmail.com.",
+          "Fencing Licence: 269038C. This licence is a New South Wales credential and is not presented as a Victorian or Queensland licence.",
+          "ABN 76 612 245 594. Enquiries can be sent to enquiries@fencing.au or contact@fencing.au.",
         ],
       },
     ],

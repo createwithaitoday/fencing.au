@@ -5,6 +5,7 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { colourDisclaimer, colours } from "@/data/colours";
 import { extensionStyles } from "@/data/extensions";
+import { heroSlides } from "@/data/hero-slides";
 import { gallery, images } from "@/data/images";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -83,16 +84,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema(faqs)} />
 
       <section className="home-hero">
-        <HeroSlider
-          slides={[
-            { src: images.homeFencing.src, alt: images.homeFencing.alt },
-            { src: images.hero.src, alt: images.hero.alt },
-            { src: "/images/gallery/colorbond-fence-78.webp", alt: "Pale Eucalypt Colorbond fence above a timber sleeper base" },
-            { src: "/images/fence-07.webp", alt: "Cream Colorbond fence along a landscaped residential boundary" },
-            { src: images.homeGates.src, alt: images.homeGates.alt },
-            { src: images.fenceRun.src, alt: images.fenceRun.alt },
-          ]}
-        />
+        <HeroSlider slides={[...heroSlides]} />
         <div className="home-hero-shade" />
         <div className="wrap home-hero-content">
           <p className="home-kicker">Sydney, Melbourne and Brisbane</p>

@@ -1,15 +1,20 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { QuickContactForm } from "@/components/QuickContactForm";
 import { QuoteWizard } from "@/components/QuoteWizard";
-import { site } from "@/data/site";
+import { licenceText, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Fencing.au on 0421 233 434 or send a Colorbond fencing enquiry.",
+  description: "Contact Fencing.au on 0421 233 434, send a quick enquiry, or complete a detailed Colorbond fencing contact form.",
   path: "/contact/",
 });
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
+  const { mode = "quick" } = await searchParams;
+  const detailed = mode === "detailed";
+
   return (
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact/" }]} />
@@ -25,15 +30,21 @@ export default function Page() {
               {email.label}: <a href={`mailto:${email.address}`}>{email.address}</a>
             </p>
           ))}
-          <p className="mt-4">NSW Fencing Licence: {site.licenceNsw}</p>
+          <p className="mt-4">{licenceText()}</p>
           <p className="mt-4">
             Current service areas are Sydney, Melbourne and Brisbane. Fencing.au does not publish a street address or a local office in every suburb.
           </p>
-          <p className="mt-4">
-            <a href="/book-site-inspection/" className="btn btn-copper">Book a free site inspection</a>
-          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/contact/?mode=quick" className={`btn ${detailed ? "btn-line" : "btn-copper"}`}>
+              Quick Contact
+            </Link>
+            <Link href="/contact/?mode=detailed" className={`btn ${detailed ? "btn-copper" : "btn-line"}`}>
+              Detailed Contact
+            </Link>
+            <a href="/book-site-inspection/" className="btn btn-line">Book a free site inspection</a>
+          </div>
         </div>
-        <QuoteWizard />
+        {detailed ? <QuoteWizard /> : <QuickContactForm />}
       </section>
     </>
   );

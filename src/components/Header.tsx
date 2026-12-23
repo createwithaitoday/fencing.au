@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { site } from "@/data/site";
+import { SearchMegaMenu } from "@/components/SearchMegaMenu";
+import { licenceText, site } from "@/data/site";
 
 const fencingLinks = [
   ["Colorbond fencing", "/colorbond-fencing/"],
@@ -37,7 +38,7 @@ export function Header() {
       <div className="site-topbar">
         <div className="wrap site-topbar-inner">
           <p>Australian Colorbond fencing specialists</p>
-          <p>NSW Fencing Licence: {site.licenceNsw}</p>
+          <p>{licenceText()}</p>
           <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
           <Link href="/book-site-inspection/">Book inspection</Link>
         </div>
@@ -103,12 +104,13 @@ export function Header() {
           <Link href="/knowledge/">Knowledge</Link>
           <Link href="/about/">About</Link>
           <Link href="/contact/">Contact</Link>
-          <Link href="/search/">Search</Link>
+          <SearchMegaMenu />
         </nav>
       </div>
       {open ? (
         <div id="mobile-nav" className="site-mobile-panel">
           <div className="wrap site-mobile-links">
+            <SearchMegaMenu compact />
             <Link href="/" onClick={() => setOpen(false)}>Home</Link>
             <Link href="/colorbond-fencing/" onClick={() => setOpen(false)}>Colorbond Fencing</Link>
             <Link href="/colorbond-gates/" onClick={() => setOpen(false)}>Colorbond Gates</Link>
@@ -118,10 +120,10 @@ export function Header() {
             <Link href="/locations/" onClick={() => setOpen(false)}>Locations</Link>
             <Link href="/knowledge/" onClick={() => setOpen(false)}>Knowledge Centre</Link>
             <Link href="/about/" onClick={() => setOpen(false)}>About</Link>
-            <Link href="/contact/" onClick={() => setOpen(false)}>Contact</Link>
-            <Link href="/search/" onClick={() => setOpen(false)}>Search</Link>
+            <Link href="/contact/?mode=quick" onClick={() => setOpen(false)}>Quick Contact</Link>
+            <Link href="/contact/?mode=detailed" onClick={() => setOpen(false)}>Detailed Contact</Link>
             <a href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
-            {site.emails.map((email) => (
+            {site.emails.slice(0, 4).map((email) => (
               <a key={email.address} href={`mailto:${email.address}`}>{email.address}</a>
             ))}
             <Link href="/book-site-inspection/" className="btn btn-copper" onClick={() => setOpen(false)}>

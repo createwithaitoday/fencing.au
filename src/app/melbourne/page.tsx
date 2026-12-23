@@ -31,6 +31,7 @@ export default function Page() {
         </div>
         <div className="mt-8">
           <LocationFinder
+            defaultState="VIC"
             suburbCount={counts.melbourne}
             councils={councils.map((council) => ({
               slug: council.slug,
