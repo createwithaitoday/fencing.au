@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/data/site";
+import { licenceText, site } from "@/data/site";
 
 export function Footer() {
   return (
@@ -17,12 +17,12 @@ export function Footer() {
           <p className="site-footer-phone">
             <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
           </p>
-          {site.emails.map((email) => (
+          {site.emails.slice(0, 6).map((email) => (
             <p key={email.address} className="site-footer-phone">
               <a href={`mailto:${email.address}`}>{email.address}</a>
             </p>
           ))}
-          <p className="site-footer-copy">NSW Fencing Licence: {site.licenceNsw}</p>
+          <p className="site-footer-copy">{licenceText()}</p>
         </div>
         <div className="site-footer-col">
           <p className="kicker">Services</p>
@@ -40,7 +40,8 @@ export function Footer() {
           <Link href="/melbourne/">Melbourne</Link>
           <Link href="/brisbane/">Brisbane</Link>
           <Link href="/about/">About</Link>
-          <Link href="/contact/">Contact</Link>
+          <Link href="/contact/?mode=quick">Quick contact</Link>
+          <Link href="/contact/?mode=detailed">Detailed contact</Link>
           <Link href="/knowledge/">Knowledge centre</Link>
         </div>
         <div className="site-footer-col">
@@ -53,7 +54,7 @@ export function Footer() {
       <div className="site-footer-legal">
         <div className="wrap">
           Colorbond is a trademark of BlueScope Steel Limited. Fencing.au is not a BlueScope company.
-          NSW Fencing Licence: {site.licenceNsw}. Product suitability, height and approvals depend on the individual property.
+          {licenceText()}. Product suitability, height and approvals depend on the individual property.
         </div>
       </div>
     </footer>

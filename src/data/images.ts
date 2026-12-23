@@ -1,7 +1,7 @@
 export const images = {
   hero: {
-    src: "/images/fence-04.webp",
-    alt: "Completed Colorbond boundary fence with lattice top in front of a brick home",
+    src: "/images/hero/monument-brick.webp",
+    alt: "Monument Colorbond fence above a brick retaining wall beside a contemporary home",
   },
   fenceDetail: {
     src: "/images/hero-colorbond-fence.webp",

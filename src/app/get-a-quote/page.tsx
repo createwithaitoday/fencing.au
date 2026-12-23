@@ -1,5 +1,6 @@
 import { QuoteWizard } from "@/components/QuoteWizard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageEmail } from "@/components/PageEmail";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
 
@@ -23,6 +24,7 @@ export default function Page() {
           <p className="mt-4">
             Prefer to talk? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
           </p>
+          <PageEmail path="/get-a-quote/" />
         </div>
         <QuoteWizard />
       </section>

@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
 import type { ContentPage } from "@/data/pages";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -20,6 +21,9 @@ export function ContentPageView({ page }: { page: ContentPage }) {
       <JsonLd data={faqSchema(page.faqs)} />
       <Breadcrumbs items={crumbs} />
       <PageHero kicker={page.kicker} title={page.h1} text={page.answer} image={page.image} alt={page.alt} />
+      <div className="wrap pt-6">
+        <PageEmail path={page.path} />
+      </div>
       <article className="wrap prose-site py-12">
         {page.sections.map((section) => (
           <section key={section.heading}>

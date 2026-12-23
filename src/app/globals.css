@@ -1323,3 +1323,149 @@ body {
     display: none;
   }
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.search-mega {
+  position: relative;
+  margin-left: auto;
+  min-width: 13.5rem;
+}
+
+.search-mega input {
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.search-mega input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-mega.is-compact {
+  margin: 0 0 0.8rem;
+}
+
+.search-mega.is-compact input {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.search-mega-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.7rem);
+  z-index: 80;
+  width: min(72rem, calc(100vw - 2rem));
+  max-height: min(78vh, 42rem);
+  overflow: auto;
+  padding: 1.3rem;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(26, 29, 33, 0.08);
+  box-shadow: 0 24px 60px rgba(26, 29, 33, 0.18);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.search-mega.is-compact .search-mega-panel {
+  position: relative;
+  top: 0.6rem;
+  width: 100%;
+  max-height: 28rem;
+}
+
+.search-mega-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.search-mega-head h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.5rem;
+}
+
+.search-mega-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.search-mega-grid h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-dark);
+}
+
+.search-mega-grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-mega-grid a {
+  display: block;
+  padding: 0.28rem 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-transform: none;
+}
+
+.search-mega-grid a:hover {
+  color: var(--copper-dark);
+}
+
+.quick-contact,
+.contact-success {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.contact-consent {
+  display: flex;
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.page-email {
+  margin: 0.8rem 0 0;
+}
+
+@media (max-width: 980px) {
+  .search-mega-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .search-mega-grid {
+    grid-template-columns: 1fr;
+  }
+}

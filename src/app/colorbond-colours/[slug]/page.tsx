@@ -69,7 +69,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="my-6 grid gap-4 md:grid-cols-3">
           <Image src="/images/fence-01.webp" alt={`${colour.name} style Colorbond fencing example`} width={700} height={500} className="h-48 w-full object-cover" />
           <Image src="/images/gate-single-01.webp" alt="Colorbond gate matching a fence" width={700} height={500} className="h-48 w-full object-cover" />
-          <Image src="/images/gallery/colorbond-fence-78.webp" alt="Completed Colorbond boundary fence" width={700} height={500} className="h-48 w-full object-cover" />
+          <Image src="/images/hero/lattice-street.webp" alt="Completed Colorbond boundary fence" width={700} height={500} className="h-48 w-full object-cover" />
         </div>
         <p>{colourDisclaimer}</p>
         <h2>Enquire in Sydney, Melbourne or Brisbane</h2>
