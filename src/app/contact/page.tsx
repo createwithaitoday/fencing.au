@@ -21,7 +21,7 @@ export default function Page() {
             Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a> or {site.phoneInternational}.
           </p>
           <p className="mt-4">
-            Current service areas are Melbourne and Brisbane. Fencing.au does not publish a street address or a local office in every suburb.
+            Current service areas are Sydney, Melbourne and Brisbane. Fencing.au does not publish a street address or a local office in every suburb.
           </p>
         </div>
         <QuoteWizard />

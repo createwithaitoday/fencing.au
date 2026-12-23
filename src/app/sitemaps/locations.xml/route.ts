@@ -3,8 +3,13 @@ import { siteUrl } from "@/data/site";
 
 export function GET() {
   const urls = [
+    "/locations/",
+    "/sydney/",
     "/melbourne/",
     "/brisbane/",
+    "/sydney/colorbond-fencing/",
+    "/sydney/colorbond-gates/",
+    "/sydney/colorbond-fence-extensions/",
     "/melbourne/colorbond-fencing/",
     "/melbourne/colorbond-gates/",
     "/melbourne/colorbond-fence-extensions/",

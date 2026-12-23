@@ -7,10 +7,9 @@ export const site = {
   phoneTel: "+61421233434",
   tagline: "Australian Colorbond fencing, gates and fence extensions",
   description:
-    "Fencing.au supplies and arranges installation of Colorbond fencing, matching gates and fence extensions for Melbourne and Brisbane properties, with quotations prepared from project details and photographs.",
-  markets: ["Melbourne", "Brisbane"] as const,
+    "Fencing.au supplies and arranges installation of Colorbond fencing, matching gates and fence extensions for Sydney, Melbourne and Brisbane properties, with quotations prepared from project details and photographs.",
+  markets: ["Sydney", "Melbourne", "Brisbane"] as const,
   futureMarkets: [
-    "Sydney",
     "Adelaide",
     "Perth",
     "Canberra",

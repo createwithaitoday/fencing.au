@@ -59,6 +59,10 @@ export const images = {
     src: "/images/extension-01.webp",
     alt: "Join detail on a Colorbond fence extension post",
   },
+  sydney: {
+    src: "/images/fence-04.webp",
+    alt: "Completed Colorbond boundary fence with lattice top in front of a brick home",
+  },
   melbourne: {
     src: "/images/fence-09.webp",
     alt: "Residential Colorbond fencing with lattice top in front of a brick home",

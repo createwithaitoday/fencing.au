@@ -2,7 +2,7 @@
 
 Fencing.au is an Australian Colorbond fencing business specialising in Colorbond fencing, Colorbond gates and Colorbond fence extensions.
 
-Current service areas: Melbourne, Victoria and Brisbane, Queensland.
+Current service areas: Sydney, New South Wales, Melbourne, Victoria and Brisbane, Queensland.
 Telephone: 0421 233 434 / +61 421 233 434
 Website: https://fencing.au/
 
@@ -13,6 +13,8 @@ Fencing.au does not claim a public office in every suburb. Installation is arran
 - https://fencing.au/colorbond-fencing/
 - https://fencing.au/colorbond-gates/
 - https://fencing.au/colorbond-fence-extensions/
+- https://fencing.au/locations/
+- https://fencing.au/sydney/
 - https://fencing.au/melbourne/
 - https://fencing.au/brisbane/
 - https://fencing.au/get-a-quote/

@@ -1,7 +1,11 @@
+import { sydneySuburbSeeds } from "./sydney-suburbs";
+
+export type CitySlug = "melbourne" | "brisbane" | "sydney";
+
 export type Suburb = {
   slug: string;
   name: string;
-  city: "melbourne" | "brisbane";
+  city: CitySlug;
   cityName: string;
   state: string;
   region: string;
@@ -17,7 +21,7 @@ export type Suburb = {
 };
 
 export type City = {
-  slug: "melbourne" | "brisbane";
+  slug: CitySlug;
   name: string;
   state: string;
   title: string;
@@ -27,7 +31,42 @@ export type City = {
   suburbs: Suburb[];
 };
 
-export const cities: Record<"melbourne" | "brisbane", City> = {
+const sydneySuburbs: Suburb[] = sydneySuburbSeeds.map((seed) => ({
+  slug: seed.slug,
+  name: seed.name,
+  city: "sydney",
+  cityName: "Sydney",
+  state: "NSW",
+  region: seed.region,
+  published: true,
+  services: ["fencing", "gates", "extensions"],
+  title: `Colorbond Fencing ${seed.name} | Gates and Fence Extensions`,
+  description: `Request a Colorbond fencing, gate or fence extension quotation for ${seed.name}, Sydney. Supply and installation enquiries are assessed from project details and photographs.`,
+  h1: `Colorbond fencing, gates and extensions in ${seed.name}`,
+  intro: `${seed.name} is a ${seed.region} suburb. Fencing.au takes Colorbond fencing, matching gate and fence extension enquiries for ${seed.name} and arranges installation through the approved local service network after the project has been assessed.`,
+  propertyNotes: `Boundary length, access, slope and whether an existing fence must be removed are common ${seed.name} quotation details.`,
+  nearby: seed.nearby,
+  faqs: [
+    {
+      q: `Do you install Colorbond fencing in ${seed.name}?`,
+      a: `Yes. ${seed.name} is in the current Sydney service area. Installation is arranged after the fence line, access and product choice have been reviewed.`,
+    },
+    {
+      q: `Can I request a Colorbond gate with the fence in ${seed.name}?`,
+      a: "Yes. Pedestrian and double Colorbond gates can be quoted with a new fence or as a replacement on an existing boundary.",
+    },
+    {
+      q: `Can an existing Colorbond fence in ${seed.name} be extended?`,
+      a: "Often yes, if the posts, rails and sheet are suitable. Louvre, slat, lattice and sheet extensions are available in 300mm and 600mm heights, subject to assessment.",
+    },
+    {
+      q: `Is there a Fencing.au office in ${seed.name}?`,
+      a: `No. Fencing.au does not claim a local office in every suburb. Enquiries are managed centrally and installation is arranged through the approved local network.`,
+    },
+  ],
+}));
+
+export const cities: Record<CitySlug, City> = {
   "melbourne": {
     "slug": "melbourne",
     "name": "Melbourne",
@@ -2633,7 +2672,19 @@ export const cities: Record<"melbourne" | "brisbane", City> = {
         ]
       }
     ]
-  }
+  },
+  sydney: {
+    slug: "sydney",
+    name: "Sydney",
+    state: "NSW",
+    title: "Colorbond Fencing Sydney | Gates and Fence Extensions",
+    description:
+      "Colorbond fencing, matching gates and fence extensions for Sydney properties. Request a quotation for supply or installation across Greater Sydney suburbs.",
+    h1: "Colorbond fencing, gates and fence extensions in Sydney",
+    intro:
+      "Fencing.au takes Sydney enquiries for new Colorbond fencing, fence replacement, matching gates and fence extensions. Quotations are prepared from the suburb, measurements, photographs and product choices. Installation is arranged through the approved local service network. Fencing.au does not operate a public office in every Sydney suburb.",
+    suburbs: sydneySuburbs,
+  },
 };
 
 export const publishedSuburbs = Object.values(cities).flatMap((city) =>
@@ -2641,7 +2692,7 @@ export const publishedSuburbs = Object.values(cities).flatMap((city) =>
 );
 
 export function getCity(slug: string) {
-  if (slug === "melbourne" || slug === "brisbane") return cities[slug];
+  if (slug === "melbourne" || slug === "brisbane" || slug === "sydney") return cities[slug];
   return undefined;
 }
 

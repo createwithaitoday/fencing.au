@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 
@@ -6,9 +7,12 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer-grid">
         <div>
-          <p className="display site-footer-brand">Fencing.au</p>
+          <Link href="/" className="site-footer-brand">
+            <Image src="/brand/logo.png" alt="" width={64} height={64} />
+            <span>Fencing.au</span>
+          </Link>
           <p className="site-footer-copy">
-            Australian Colorbond fencing, matching gates and fence extensions for Melbourne and Brisbane.
+            Australian Colorbond fencing, matching gates and fence extensions for Sydney, Melbourne and Brisbane.
           </p>
           <p className="site-footer-phone">
             <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
@@ -23,6 +27,8 @@ export function Footer() {
         </div>
         <div className="site-footer-col">
           <p className="kicker">Locations</p>
+          <Link href="/locations/">All locations</Link>
+          <Link href="/sydney/">Sydney</Link>
           <Link href="/melbourne/">Melbourne</Link>
           <Link href="/brisbane/">Brisbane</Link>
           <Link href="/about/">About</Link>

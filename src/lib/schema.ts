@@ -7,7 +7,7 @@ export function organizationSchema() {
     name: site.name,
     url: siteUrl(),
     telephone: site.phoneInternational,
-    areaServed: ["Melbourne VIC", "Brisbane QLD"],
+    areaServed: ["Sydney NSW", "Melbourne VIC", "Brisbane QLD"],
     description: site.description,
   };
 }
@@ -43,7 +43,7 @@ export function serviceSchema(name: string, description: string, path: string) {
     description,
     url: `${siteUrl()}${path}`,
     provider: { "@type": "Organization", name: site.name, telephone: site.phoneInternational },
-    areaServed: ["Melbourne", "Brisbane"],
+    areaServed: ["Sydney", "Melbourne", "Brisbane"],
     serviceType: name,
   };
 }

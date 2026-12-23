@@ -61,5 +61,5 @@ export const extensionFacts = {
   fitNote:
     "The extension post is designed to slot over a compatible existing C-post. Suitability depends on the existing fence construction, post profile, rails, sheet profile and fence condition. Not every extension suits every existing fence.",
   priceNote:
-    "The from-prices shown are current supply-only catalogue starting prices for one panel kit. They are not an installed Melbourne or Brisbane quotation. Freight, profile, colour, length and installation can change the final figure. A quotation confirms the price for the project.",
+    "The from-prices shown are current supply-only catalogue starting prices for one panel kit. They are not an installed Sydney, Melbourne or Brisbane quotation. Freight, profile, colour, length and installation can change the final figure. A quotation confirms the price for the project.",
 };

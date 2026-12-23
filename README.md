@@ -1,6 +1,6 @@
 # Fencing.au
 
-National Colorbond fencing, gates and fence extensions website for Melbourne and Brisbane.
+National Colorbond fencing, gates and fence extensions website for Sydney, Melbourne and Brisbane.
 
 This repository is not connected to the fencing.au domain yet.
 

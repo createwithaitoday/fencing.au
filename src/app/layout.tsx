@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -9,14 +9,14 @@ import { site } from "@/data/site";
 import "./globals.css";
 import Link from "next/link";
 
-const outfit = Outfit({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-inter",
 });
 
-const fraunces = Fraunces({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
 });
 
 export const metadata: Metadata = {
@@ -26,21 +26,29 @@ export const metadata: Metadata = {
     template: "%s | Fencing.au",
   },
   description: site.description,
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/brand/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU">
-      <body className={`${outfit.variable} ${fraunces.variable} antialiased`}>
+      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
         <Analytics />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
         <Header />
         <main>{children}</main>
         <Footer />
-        <Link href="/get-a-quote/" className="btn btn-copper sticky-quote">
-          Get a Quote
-        </Link>
+        <div className="mobile-action-bar">
+          <a href={`tel:${site.phoneTel}`}>Call</a>
+          <Link href="/get-a-quote/">Free quote</Link>
+        </div>
       </body>
     </html>
   );
