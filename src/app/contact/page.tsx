@@ -20,8 +20,17 @@ export default function Page() {
           <p className="mt-4">
             Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a> or {site.phoneInternational}.
           </p>
+          {site.emails.map((email) => (
+            <p key={email.address} className="mt-2">
+              {email.label}: <a href={`mailto:${email.address}`}>{email.address}</a>
+            </p>
+          ))}
+          <p className="mt-4">NSW Fencing Licence: {site.licenceNsw}</p>
           <p className="mt-4">
             Current service areas are Sydney, Melbourne and Brisbane. Fencing.au does not publish a street address or a local office in every suburb.
+          </p>
+          <p className="mt-4">
+            <a href="/book-site-inspection/" className="btn btn-copper">Book a free site inspection</a>
           </p>
         </div>
         <QuoteWizard />

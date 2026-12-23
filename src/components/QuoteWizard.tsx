@@ -167,7 +167,7 @@ export function QuoteWizard() {
               <label className="field">Colour
                 <select value={form.colour} onChange={(e) => update("colour", e.target.value)}>
                   <option value="">Select</option>
-                  {colours.map((colour) => <option key={colour.name}>{colour.name}</option>)}
+                  {colours.filter((colour) => colour.official).map((colour) => <option key={colour.slug}>{colour.name}</option>)}
                 </select>
               </label>
               <label className="field">Fence profile

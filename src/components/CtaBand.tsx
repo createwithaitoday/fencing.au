@@ -17,7 +17,10 @@ export function CtaBand({
           <p className="mt-3 max-w-2xl text-[#d7d2c8]">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href="/get-a-quote/" className="btn btn-copper">
+          <Link href="/book-site-inspection/" className="btn btn-copper">
+            Book a free site inspection
+          </Link>
+          <Link href="/get-a-quote/" className="btn btn-ghost">
             Get a Quote
           </Link>
           <a href={`tel:${site.phoneTel}`} className="btn btn-ghost">

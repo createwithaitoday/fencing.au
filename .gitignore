@@ -37,6 +37,9 @@ yarn-error.log*
 # local lead storage
 /data/runtime/
 
+# local QA screenshots
+/.qa-screens/
+
 # vercel
 .vercel
 
