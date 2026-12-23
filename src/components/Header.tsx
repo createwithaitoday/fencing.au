@@ -52,6 +52,9 @@ export function Header() {
               <em>Colorbond fencing, gates and extensions</em>
             </span>
           </Link>
+          <div className="site-brand-search">
+            <SearchMegaMenu />
+          </div>
           <div className="site-brand-actions">
             <a href={`tel:${site.phoneTel}`} className="site-phone-block">
               <small>Call today</small>
@@ -104,7 +107,6 @@ export function Header() {
           <Link href="/knowledge/">Knowledge</Link>
           <Link href="/about/">About</Link>
           <Link href="/contact/">Contact</Link>
-          <SearchMegaMenu />
         </nav>
       </div>
       {open ? (

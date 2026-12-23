@@ -9,18 +9,18 @@ import { locationDb, marketCounts } from "@/lib/locations-db";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Colorbond Fencing Locations | Sydney, Melbourne and Brisbane",
+  title: "Colorbond Fencing Locations | Melbourne, Brisbane and Sydney",
   description:
-    "Find Colorbond fencing locations across Greater Sydney, Greater Melbourne and South-East Queensland, including councils and verified suburbs.",
+    "Find Colorbond fencing locations across Greater Melbourne, South-East Queensland and Greater Sydney, including councils and verified suburbs.",
   path: "/locations/",
 });
 
 export default function Page() {
   const counts = marketCounts();
   const cards = [
-    { href: "/locations/sydney/", city: "Sydney", state: "NSW", image: images.sydney, count: counts.sydney, councils: locationDb.councils.filter((item) => item.market === "sydney").length },
     { href: "/locations/melbourne/", city: "Melbourne", state: "VIC", image: images.melbourne, count: counts.melbourne, councils: locationDb.councils.filter((item) => item.market === "melbourne").length },
     { href: "/locations/brisbane/", city: "Brisbane", state: "QLD", image: images.brisbane, count: counts.brisbane, councils: locationDb.councils.filter((item) => item.market === "brisbane").length },
+    { href: "/locations/sydney/", city: "Sydney", state: "NSW", image: images.sydney, count: counts.sydney, councils: locationDb.councils.filter((item) => item.market === "sydney").length },
   ];
 
   return (
@@ -29,7 +29,7 @@ export default function Page() {
       <PageHero
         kicker="Locations"
         title="Colorbond fencing locations"
-        text="Search a suburb, choose a council, or browse Greater Sydney, Greater Melbourne and South-East Queensland. Surrounding regional areas are listed with their own regional identity."
+        text="Search a suburb, choose a council, or browse Greater Melbourne, South-East Queensland and Greater Sydney. Surrounding regional areas are listed with their own regional identity."
         image="/images/fence-01.webp"
         alt="Colorbond fence for a location quotation"
       />
@@ -59,7 +59,7 @@ export default function Page() {
           ))}
         </div>
         <p className="mt-8">
-          Existing city pages remain available for <Link href="/sydney/">Sydney</Link>, <Link href="/melbourne/">Melbourne</Link> and <Link href="/brisbane/">Brisbane</Link>.
+          Existing city pages remain available for <Link href="/melbourne/">Melbourne</Link>, <Link href="/brisbane/">Brisbane</Link> and <Link href="/sydney/">Sydney</Link>.
         </p>
       </section>
       <CtaBand />

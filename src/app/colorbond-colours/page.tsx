@@ -27,7 +27,7 @@ export default function Page() {
         <p>{colourDisclaimer}</p>
         <ColourChart />
       </section>
-      <CtaBand title="Book a free site inspection" text="Confirm colour, profile and availability for Sydney, Melbourne or Brisbane." />
+      <CtaBand title="Book a free site inspection" text="Confirm colour, profile and availability for Melbourne, Brisbane or Sydney." />
     </>
   );
 }

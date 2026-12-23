@@ -54,12 +54,12 @@ export const searchCatalogue: SearchSection[] = [
     title: "Locations",
     links: [
       { label: "All locations", href: "/locations/" },
-      { label: "Sydney", href: "/sydney/" },
       { label: "Melbourne", href: "/melbourne/" },
       { label: "Brisbane", href: "/brisbane/" },
-      { label: "Greater Sydney directory", href: "/locations/sydney/" },
+      { label: "Sydney", href: "/sydney/" },
       { label: "Greater Melbourne directory", href: "/locations/melbourne/" },
       { label: "Greater Brisbane directory", href: "/locations/brisbane/" },
+      { label: "Greater Sydney directory", href: "/locations/sydney/" },
     ],
   },
   {

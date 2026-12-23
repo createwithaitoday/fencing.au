@@ -1,14 +1,16 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { colours } from "@/data/colours";
 
 const steps = ["Details", "Property", "Area", "Requirements", "Appointment", "Confirm"];
+const areas = ["Melbourne", "Brisbane", "Sydney"];
 
 export function BookingWizard() {
   const [step, setStep] = useState(0);
   const [files, setFiles] = useState<FileList | null>(null);
-  const [slots, setSlots] = useState<{ date: string; time: string; timezone: string }[]>([]);
+  const [dates, setDates] = useState<string[]>([]);
+  const [preferredDays, setPreferredDays] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
@@ -18,16 +20,16 @@ export function BookingWizard() {
     phone: "",
     address: "",
     suburb: "",
-    state: "NSW",
+    state: "VIC",
     postcode: "",
-    area: "Sydney",
+    area: "Melbourne",
     service: "",
     length: "",
     colour: "",
     height: "",
     notes: "",
     date: "",
-    time: "",
+    time: "Next available",
     consent: "",
     company: "",
   });
@@ -39,19 +41,26 @@ export function BookingWizard() {
   useEffect(() => {
     fetch(`/api/book-inspection/?area=${encodeURIComponent(form.area)}`)
       .then((response) => response.json())
-      .then((data) => setSlots(data.slots || []))
-      .catch(() => setSlots([]));
+      .then((data) => setDates(data.dates || []))
+      .catch(() => setDates([]));
+    setPreferredDays([]);
+    setForm((current) => ({ ...current, date: "", time: "Next available" }));
   }, [form.area]);
 
-  const dates = useMemo(() => [...new Set(slots.map((slot) => slot.date))], [slots]);
-  const times = slots.filter((slot) => slot.date === form.date);
+  function toggleDay(date: string) {
+    setPreferredDays((current) => {
+      const next = current.includes(date) ? current.filter((item) => item !== date) : [...current, date].sort();
+      setForm((formState) => ({ ...formState, date: next.join(", "), time: "Next available" }));
+      return next;
+    });
+  }
 
   const canContinue =
     (step === 0 && form.name && form.email && form.phone) ||
     (step === 1 && form.address && form.suburb && form.state && form.postcode) ||
     (step === 2 && form.area) ||
     (step === 3 && form.service) ||
-    (step === 4 && form.date && form.time) ||
+    (step === 4 && preferredDays.length > 0) ||
     (step === 5 && form.consent === "yes") ||
     step > 5;
 
@@ -76,15 +85,15 @@ export function BookingWizard() {
     return (
       <div className="border border-[var(--line)] bg-[var(--paper)] p-6">
         <h2 className="text-3xl">Inspection request received</h2>
-        <p className="mt-3">Reference {reference}. {form.date} at {form.time} for {form.area}.</p>
-        <p className="mt-3">The inspection is free. It does not automatically constitute a formal quotation or guarantee installation availability.</p>
+        <p className="mt-3">Reference {reference}. Preferred days: {form.date} for {form.area}.</p>
+        <p className="mt-3">The inspection is complimentary. We will attend at the next available opportunity and do not allocate a set appointment time. This request does not automatically constitute a formal quotation or guarantee installation availability.</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={onSubmit} className="border border-[var(--line)] bg-[var(--paper)] p-6 md:p-8">
-      <ol className="mb-6 grid grid-cols-3 gap-2 text-xs uppercase tracking-wider md:grid-cols-6">
+      <ol className="booking-steps">
         {steps.map((label, index) => (
           <li key={label} className={index <= step ? "text-[var(--copper-dark)]" : "text-[var(--eucalyptus)]"}>{index + 1}. {label}</li>
         ))}
@@ -107,7 +116,7 @@ export function BookingWizard() {
           <label className="field">Suburb<input value={form.suburb} onChange={(event) => update("suburb", event.target.value)} /></label>
           <label className="field">State
             <select value={form.state} onChange={(event) => update("state", event.target.value)}>
-              <option>NSW</option><option>VIC</option><option>QLD</option>
+              <option>VIC</option><option>QLD</option><option>NSW</option>
             </select>
           </label>
           <label className="field">Postcode<input value={form.postcode} onChange={(event) => update("postcode", event.target.value)} /></label>
@@ -117,7 +126,7 @@ export function BookingWizard() {
       {step === 2 ? (
         <div className="grid gap-4">
           <h2 className="text-3xl">Service area</h2>
-          {["Sydney", "Melbourne", "Brisbane"].map((area) => (
+          {areas.map((area) => (
             <label key={area} className="flex items-center gap-3 border border-[var(--line)] p-3">
               <input type="radio" checked={form.area === area} onChange={() => update("area", area)} />
               {area}
@@ -150,27 +159,24 @@ export function BookingWizard() {
 
       {step === 4 ? (
         <div className="grid gap-4">
-          <h2 className="text-3xl">Appointment selection</h2>
-          <p>Times are shown for {form.area}. Unavailable times are not listed.</p>
-          <label className="field">Date
-            <select value={form.date} onChange={(event) => update("date", event.target.value)}>
-              <option value="">Select a date</option>
-              {dates.map((date) => <option key={date}>{date}</option>)}
-            </select>
-          </label>
-          <label className="field">Time
-            <select value={form.time} onChange={(event) => update("time", event.target.value)}>
-              <option value="">Select a time</option>
-              {times.map((slot) => <option key={slot.time}>{slot.time}</option>)}
-            </select>
-          </label>
+          <h2 className="text-3xl">Preferred inspection days</h2>
+          <p>Site inspections are complimentary. We do not offer set appointment times. Select the days that suit you, and we will attend at the next available opportunity in {form.area}.</p>
+          <div className="booking-days">
+            {dates.map((date) => (
+              <label key={date} className="booking-day">
+                <input type="checkbox" checked={preferredDays.includes(date)} onChange={() => toggleDay(date)} />
+                {date}
+              </label>
+            ))}
+          </div>
         </div>
       ) : null}
 
       {step === 5 ? (
         <div>
           <h2 className="text-3xl">Confirm the inspection</h2>
-          <p className="mt-3">{form.name} · {form.suburb} · {form.area} · {form.date} {form.time}</p>
+          <p className="mt-3">{form.name} · {form.suburb} · {form.area} · Preferred days: {form.date}</p>
+          <p className="mt-3">We will attend at the next available opportunity. A set appointment time is not allocated for this complimentary visit.</p>
           <label className="mt-4 flex items-start gap-3">
             <input type="checkbox" checked={form.consent === "yes"} onChange={(event) => update("consent", event.target.checked ? "yes" : "")} />
             I agree that Fencing.au may use these details to arrange a free site inspection and contact me. I understand the inspection is not automatically a formal quotation.

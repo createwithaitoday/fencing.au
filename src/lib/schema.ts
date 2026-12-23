@@ -8,7 +8,7 @@ export function organizationSchema() {
     url: siteUrl(),
     telephone: site.phoneInternational,
     email: site.emails.map((email) => email.address),
-    areaServed: ["Sydney NSW", "Melbourne VIC", "Brisbane QLD"],
+    areaServed: ["Melbourne VIC", "Brisbane QLD", "Sydney NSW"],
     description: site.description,
     identifier: site.licenceNsw,
   };
@@ -56,7 +56,7 @@ export function serviceSchema(name: string, description: string, path: string) {
     description,
     url: `${siteUrl()}${path}`,
     provider: { "@type": "Organization", name: site.name, telephone: site.phoneInternational },
-    areaServed: ["Sydney", "Melbourne", "Brisbane"],
+    areaServed: ["Melbourne", "Brisbane", "Sydney"],
     serviceType: name,
   };
 }

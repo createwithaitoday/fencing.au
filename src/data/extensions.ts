@@ -14,7 +14,7 @@ export const extensionStyles = [
     name: "Horizontal slat",
     summary:
       "Horizontal slat extensions give a contemporary line above an existing Colorbond fence. The slat insert is an aluminium component within the Colorbond extension system.",
-    image: "/images/extension-15.webp",
+    image: "/images/slat-extension-catalogue.webp",
     alt: "Colorbond fence with horizontal slat extensions",
     from300: 189,
     from600: 370,
@@ -61,5 +61,5 @@ export const extensionFacts = {
   fitNote:
     "The extension post is designed to slot over a compatible existing C-post. Suitability depends on the existing fence construction, post profile, rails, sheet profile and fence condition. Not every extension suits every existing fence.",
   priceNote:
-    "The from-prices shown are current supply-only catalogue starting prices for one panel kit. They are not an installed Sydney, Melbourne or Brisbane quotation. Freight, profile, colour, length and installation can change the final figure. A quotation confirms the price for the project.",
+    "The from-prices shown are current supply-only catalogue starting prices for one panel kit. They are not an installed Melbourne, Brisbane or Sydney quotation. Freight, profile, colour, length and installation can change the final figure. A quotation confirms the price for the project.",
 };

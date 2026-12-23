@@ -14,7 +14,7 @@ import { faqSchema } from "@/lib/schema";
 export const metadata = pageMetadata({
   title: "Australian Colorbond Fencing, Gates and Fence Extensions | Fencing.au",
   description:
-    "Explore Colorbond fencing, custom gates and fence extensions. Request a quotation for supply or installation in Sydney, Melbourne and Brisbane.",
+    "Explore Colorbond fencing, custom gates and fence extensions. Request a quotation for supply or installation in Melbourne, Brisbane and Sydney.",
   path: "/",
 });
 
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Which areas do you service?",
-    a: "Fencing.au currently services Sydney, New South Wales, Melbourne, Victoria and Brisbane, Queensland, including surrounding service areas. Include the suburb with your enquiry so the project can be assessed. Installation is arranged through the local service network.",
+    a: "Fencing.au currently services Melbourne, Victoria, Brisbane, Queensland and Sydney, New South Wales, including surrounding service areas. Include the suburb with your enquiry so the project can be assessed. Installation is arranged through the local service network.",
   },
   {
     q: "What Colorbond colours are available?",
@@ -62,7 +62,7 @@ const catalogueCopy: Record<string, { image: string; alt: string; text: string }
     text: "Angled blades add height while leaving some airflow.",
   },
   slat: {
-    image: "/images/extension-15.webp",
+    image: "/images/slat-extension-catalogue.webp",
     alt: "Colorbond fence with horizontal slat extension panels",
     text: "A contemporary horizontal line above the existing sheet.",
   },
@@ -87,7 +87,7 @@ export default function HomePage() {
         <HeroSlider slides={[...heroSlides]} />
         <div className="home-hero-shade" />
         <div className="wrap home-hero-content">
-          <p className="home-kicker">Sydney, Melbourne and Brisbane</p>
+          <p className="home-kicker">Melbourne, Brisbane and Sydney</p>
           <h1>Colorbond Fencing Specialists</h1>
           <div className="home-hero-services">
             <Link href="/colorbond-fencing/">Colorbond Fencing</Link>
@@ -121,9 +121,9 @@ export default function HomePage() {
 
       <section className="home-trust" aria-label="Service highlights">
         <div className="wrap home-trust-grid">
-          <p>Quality Colorbond products</p>
+          <p>Genuine Colorbond products</p>
           <p>Matching gates and extensions</p>
-          <p>Sydney, Melbourne and Brisbane</p>
+          <p>Melbourne, Brisbane and Sydney</p>
           <p>Supply and installation enquiries</p>
         </div>
       </section>
@@ -203,15 +203,6 @@ export default function HomePage() {
       </section>
 
       <section className="home-locations">
-        <Link href="/sydney/" className="home-location">
-          <Image src={images.sydney.src} alt={images.sydney.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
-          <div className="home-location-copy">
-            <p className="home-kicker">New South Wales</p>
-            <h2>Sydney</h2>
-            <p>Colorbond fencing, gates and extensions across Greater Sydney suburbs.</p>
-            <span>Explore Sydney</span>
-          </div>
-        </Link>
         <Link href="/melbourne/" className="home-location">
           <Image src={images.melbourne.src} alt={images.melbourne.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
           <div className="home-location-copy">
@@ -228,6 +219,15 @@ export default function HomePage() {
             <h2>Brisbane</h2>
             <p>Colorbond fencing, gates and extensions throughout Brisbane and surrounding service areas.</p>
             <span>Explore Brisbane</span>
+          </div>
+        </Link>
+        <Link href="/sydney/" className="home-location">
+          <Image src={images.sydney.src} alt={images.sydney.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
+          <div className="home-location-copy">
+            <p className="home-kicker">New South Wales</p>
+            <h2>Sydney</h2>
+            <p>Colorbond fencing, gates and extensions across Greater Sydney suburbs.</p>
+            <span>Explore Sydney</span>
           </div>
         </Link>
       </section>

@@ -283,9 +283,37 @@ img {
   color: var(--ink-soft);
 }
 
+.site-brand-search,
 .site-brand-actions,
 .site-navbar {
   display: none;
+}
+
+.site-brand-search {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 1.75rem;
+}
+
+.site-brand-search .search-mega {
+  width: min(28rem, 100%);
+  margin: 0;
+}
+
+.site-brand-search .search-mega input {
+  border-color: rgba(26, 29, 33, 0.16);
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-brand-search .search-mega input::placeholder {
+  color: var(--ink-soft);
+}
+
+.site-brand-search .search-mega-panel {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
 }
 
 .site-brand-actions {
@@ -321,17 +349,22 @@ img {
 
 .site-nav {
   align-items: center;
-  gap: 1.35rem;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
   min-height: 3.1rem;
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  flex-wrap: nowrap;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav-group > a {
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav > a:hover,
@@ -1070,7 +1103,15 @@ body {
 }
 
 @media (min-width: 980px) {
+  .site-brandbar-inner {
+    display: grid;
+    grid-template-columns: auto minmax(16rem, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
   .site-topbar-inner,
+  .site-brand-search,
   .site-brand-actions,
   .site-navbar,
   .site-nav {
@@ -1322,6 +1363,38 @@ body {
   .site-logo em {
     display: none;
   }
+}
+
+.booking-steps {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.booking-steps li {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.booking-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.booking-day {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.8rem;
 }
 
 .sr-only {
