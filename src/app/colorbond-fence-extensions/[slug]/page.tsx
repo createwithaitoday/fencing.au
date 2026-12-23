@@ -51,6 +51,34 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     image: "/images/gate-04.webp",
     alt: "Colorbond gate with lattice top",
   },
+  colours: {
+    title: "Colorbond Fence Extension Colours",
+    h1: "Colorbond fence extension colours",
+    text: "Extension kits are offered in the Colorbond colour range. Frame and infill can often be different colours. Confirm current colour availability when quoting, including any stocked-colour notes for particular panels.",
+    image: "/images/extension-02.webp",
+    alt: "Colorbond fence extension in a dark Colorbond colour",
+  },
+  compatibility: {
+    title: "Colorbond Fence Extension Compatibility",
+    h1: "Will a fence extension fit the existing fence?",
+    text: "Compatibility depends on the existing C-post profile, rails, sheet profile and fence condition. Kits are designed for Colorbond C-posts. A timber fence is usually better replaced than extended with this system.",
+    image: "/images/extension-01.webp",
+    alt: "Close view of a Colorbond extension post join",
+  },
+  pricing: {
+    title: "Colorbond Fence Extension Pricing",
+    h1: "Colorbond fence extension pricing",
+    text: "Supply-only catalogue starting prices are published for one panel kit. They are not an installed quotation. Freight, profile, colour, length and installation can change the final figure.",
+    image: "/images/extension-15.webp",
+    alt: "Installed Colorbond fence extension",
+  },
+  faqs: {
+    title: "Colorbond Fence Extension FAQs",
+    h1: "Fence extension questions",
+    text: "Answers on heights, kit contents, post matching, DIY installation and when an existing fence may not be suitable.",
+    image: "/images/extension-18.webp",
+    alt: "Colorbond fence with additional height",
+  },
 };
 
 export function generateStaticParams() {
@@ -94,7 +122,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         ]}
       />
       <PageHero kicker="Fence extensions" title={title} text={text} image={image} alt={alt} />
-      <article className="wrap prose-site py-12">
+      <article className="wrap prose-site page-section">
         {style ? (
           <>
             <h2 className="text-3xl">300mm and 600mm options</h2>
@@ -130,7 +158,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <li><Link href="/colorbond-fence-extensions/sheet/">Solid sheet extensions</Link></li>
           <li><Link href="/colorbond-fence-extensions/diy-kits/">DIY kits</Link></li>
           <li><Link href="/colorbond-fence-extensions/installation/">Installation</Link></li>
+          <li><Link href="/colorbond-fence-extensions/colours/">Colours</Link></li>
+          <li><Link href="/colorbond-fence-extensions/compatibility/">Compatibility</Link></li>
+          <li><Link href="/colorbond-fence-extensions/pricing/">Pricing</Link></li>
+          <li><Link href="/colorbond-fence-extensions/faqs/">FAQs</Link></li>
+          <li><Link href="/book-site-inspection/">Book a free site inspection</Link></li>
         </ul>
+        {slug === "pricing" ? (
+          <table className="site-table">
+            <thead>
+              <tr><th>Style</th><th>300mm from</th><th>600mm from</th></tr>
+            </thead>
+            <tbody>
+              {extensionStyles.map((style) => (
+                <tr key={style.slug}><td>{style.name}</td><td>${style.from300}</td><td>${style.from600}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        ) : null}
         <FaqList
           faqs={[
             {

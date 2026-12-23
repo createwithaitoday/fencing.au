@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
+import { HeroSlider } from "@/components/HeroSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { colourDisclaimer, colours } from "@/data/colours";
 import { extensionStyles } from "@/data/extensions";
@@ -51,22 +52,7 @@ const faqs = [
   },
 ];
 
-const featuredColours = colours.slice(0, 12);
-
-const colourSwatches: Record<string, string> = {
-  Monument: "#323233",
-  "Woodland Grey": "#4b4c46",
-  Surfmist: "#e4e2d5",
-  Basalt: "#6d6c6e",
-  Dune: "#b1ada3",
-  "Shale Grey": "#bdbfba",
-  Windspray: "#888b8a",
-  "Classic Cream": "#e9dcbf",
-  Paperbark: "#cabb9c",
-  "Pale Eucalypt": "#7c846a",
-  "Cottage Green": "#304c3c",
-  Wilderness: "#2d3c32",
-};
+const featuredColours = colours.filter((colour) => colour.official).slice(0, 12);
 
 const catalogueCopy: Record<string, { image: string; alt: string; text: string }> = {
   louvre: {
@@ -97,13 +83,15 @@ export default function HomePage() {
       <JsonLd data={faqSchema(faqs)} />
 
       <section className="home-hero">
-        <Image
-          src={images.hero.src}
-          alt={images.hero.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="home-hero-image"
+        <HeroSlider
+          slides={[
+            { src: images.homeFencing.src, alt: images.homeFencing.alt },
+            { src: images.hero.src, alt: images.hero.alt },
+            { src: "/images/gallery/colorbond-fence-78.webp", alt: "Pale Eucalypt Colorbond fence above a timber sleeper base" },
+            { src: "/images/fence-07.webp", alt: "Cream Colorbond fence along a landscaped residential boundary" },
+            { src: images.homeGates.src, alt: images.homeGates.alt },
+            { src: images.fenceRun.src, alt: images.fenceRun.alt },
+          ]}
         />
         <div className="home-hero-shade" />
         <div className="wrap home-hero-content">
@@ -123,7 +111,10 @@ export default function HomePage() {
             <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
           </p>
           <div className="home-hero-actions">
-            <Link href="/get-a-quote/" className="btn btn-copper">
+            <Link href="/book-site-inspection/" className="btn btn-copper">
+              Book a free site inspection
+            </Link>
+            <Link href="/get-a-quote/" className="btn btn-ghost">
               Get free quote
             </Link>
             <Link href="/locations/" className="btn btn-ghost">
@@ -280,7 +271,7 @@ export default function HomePage() {
                 300mm and 600mm louvre, slat, lattice and solid sheet extensions.
               </li>
             </ul>
-            <Link href="/colorbond-fence-colours/" className="btn btn-line">
+            <Link href="/colorbond-colours/" className="btn btn-line">
               View colours
             </Link>
           </div>
@@ -288,7 +279,7 @@ export default function HomePage() {
             <div className="home-swatches">
               {featuredColours.map((colour) => (
                 <div key={colour.name} className="home-swatch">
-                  <span style={{ background: colourSwatches[colour.name] || "#cfcbc3" }} />
+                  <span style={{ background: colour.hex }} />
                   <p>{colour.name}</p>
                 </div>
               ))}
@@ -359,14 +350,14 @@ export default function HomePage() {
       </section>
 
       <section className="home-close">
-        <Image src={images.closing.src} alt={images.closing.alt} fill sizes="100vw" className="home-close-image" />
+        <Image src="/images/fence-07.webp" alt="Completed cream Colorbond fence along a landscaped residential boundary" fill sizes="100vw" className="home-close-image" />
         <div className="home-close-shade" />
         <div className="wrap home-close-content">
           <h2>Let&apos;s get your fencing project started.</h2>
           <p>Tell us what you need, where the project is located and your preferred fencing style.</p>
           <div className="home-hero-actions">
-            <Link href="/get-a-quote/" className="btn btn-copper">
-              Request a quote
+            <Link href="/book-site-inspection/" className="btn btn-copper">
+              Book a free site inspection
             </Link>
             <a href={`tel:${site.phoneTel}`} className="btn btn-ghost">
               {site.phoneDisplay}

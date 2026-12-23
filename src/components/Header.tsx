@@ -10,7 +10,7 @@ const fencingLinks = [
   ["Installation", "/colorbond-fence-installation/"],
   ["Replacement", "/colorbond-fence-replacement/"],
   ["Prices", "/colorbond-fence-prices/"],
-  ["Colours", "/colorbond-fence-colours/"],
+  ["Colours", "/colorbond-colours/"],
 ];
 
 const gateLinks = [
@@ -37,9 +37,9 @@ export function Header() {
       <div className="site-topbar">
         <div className="wrap site-topbar-inner">
           <p>Australian Colorbond fencing specialists</p>
-          <p>Sydney, Melbourne and Brisbane</p>
+          <p>NSW Fencing Licence: {site.licenceNsw}</p>
           <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-          <Link href="/get-a-quote/">Quick quote</Link>
+          <Link href="/book-site-inspection/">Book inspection</Link>
         </div>
       </div>
       <div className="site-brandbar">
@@ -56,21 +56,15 @@ export function Header() {
               <small>Call today</small>
               <strong>{site.phoneDisplay}</strong>
             </a>
-            <Link href="/get-a-quote/" className="btn btn-copper">
-              Get a quote
+            <Link href="/book-site-inspection/" className="btn btn-copper">
+              Book inspection
             </Link>
           </div>
           <div className="site-header-mobile">
             <a href={`tel:${site.phoneTel}`} className="site-phone">
               {site.phoneDisplay}
             </a>
-            <button
-              className="menu-toggle"
-              type="button"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              onClick={() => setOpen((value) => !value)}
-            >
+            <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((value) => !value)}>
               {open ? "Close" : "Menu"}
             </button>
           </div>
@@ -78,13 +72,12 @@ export function Header() {
       </div>
       <div className="site-navbar">
         <nav className="wrap site-nav" aria-label="Primary">
+          <Link href="/">Home</Link>
           <div className="site-nav-group">
             <Link href="/colorbond-fencing/">Colorbond Fencing</Link>
             <div className="site-nav-menu">
               {fencingLinks.map(([label, href]) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
+                <Link key={href} href={href}>{label}</Link>
               ))}
             </div>
           </div>
@@ -92,9 +85,7 @@ export function Header() {
             <Link href="/colorbond-fence-extensions/">Fence Extensions</Link>
             <div className="site-nav-menu">
               {extensionLinks.map(([label, href]) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
+                <Link key={href} href={href}>{label}</Link>
               ))}
             </div>
           </div>
@@ -102,41 +93,39 @@ export function Header() {
             <Link href="/colorbond-gates/">Gates</Link>
             <div className="site-nav-menu">
               {gateLinks.map(([label, href]) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
+                <Link key={href} href={href}>{label}</Link>
               ))}
             </div>
           </div>
+          <Link href="/colorbond-colours/">Colour Chart</Link>
+          <Link href="/gallery/">Gallery</Link>
           <Link href="/locations/">Locations</Link>
+          <Link href="/knowledge/">Knowledge</Link>
           <Link href="/about/">About</Link>
           <Link href="/contact/">Contact</Link>
+          <Link href="/search/">Search</Link>
         </nav>
       </div>
       {open ? (
         <div id="mobile-nav" className="site-mobile-panel">
           <div className="wrap site-mobile-links">
-            <Link href="/colorbond-fencing/" onClick={() => setOpen(false)}>
-              Colorbond Fencing
-            </Link>
-            <Link href="/colorbond-gates/" onClick={() => setOpen(false)}>
-              Colorbond Gates
-            </Link>
-            <Link href="/colorbond-fence-extensions/" onClick={() => setOpen(false)}>
-              Fence Extensions
-            </Link>
-            <Link href="/locations/" onClick={() => setOpen(false)}>
-              Locations
-            </Link>
-            <Link href="/about/" onClick={() => setOpen(false)}>
-              About
-            </Link>
-            <Link href="/contact/" onClick={() => setOpen(false)}>
-              Contact
-            </Link>
+            <Link href="/" onClick={() => setOpen(false)}>Home</Link>
+            <Link href="/colorbond-fencing/" onClick={() => setOpen(false)}>Colorbond Fencing</Link>
+            <Link href="/colorbond-gates/" onClick={() => setOpen(false)}>Colorbond Gates</Link>
+            <Link href="/colorbond-fence-extensions/" onClick={() => setOpen(false)}>Fence Extensions</Link>
+            <Link href="/colorbond-colours/" onClick={() => setOpen(false)}>Colour Chart</Link>
+            <Link href="/gallery/" onClick={() => setOpen(false)}>Gallery</Link>
+            <Link href="/locations/" onClick={() => setOpen(false)}>Locations</Link>
+            <Link href="/knowledge/" onClick={() => setOpen(false)}>Knowledge Centre</Link>
+            <Link href="/about/" onClick={() => setOpen(false)}>About</Link>
+            <Link href="/contact/" onClick={() => setOpen(false)}>Contact</Link>
+            <Link href="/search/" onClick={() => setOpen(false)}>Search</Link>
             <a href={`tel:${site.phoneTel}`}>Call {site.phoneDisplay}</a>
-            <Link href="/get-a-quote/" className="btn btn-copper" onClick={() => setOpen(false)}>
-              Get a Quote
+            {site.emails.map((email) => (
+              <a key={email.address} href={`mailto:${email.address}`}>{email.address}</a>
+            ))}
+            <Link href="/book-site-inspection/" className="btn btn-copper" onClick={() => setOpen(false)}>
+              Book a free site inspection
             </Link>
           </div>
         </div>

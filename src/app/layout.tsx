@@ -47,7 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <div className="mobile-action-bar">
           <a href={`tel:${site.phoneTel}`}>Call</a>
-          <Link href="/get-a-quote/">Free quote</Link>
+          <Link href="/book-site-inspection/">Inspect</Link>
+          <Link href="/get-a-quote/">Quote</Link>
         </div>
       </body>
     </html>

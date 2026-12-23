@@ -17,13 +17,21 @@ export function Footer() {
           <p className="site-footer-phone">
             <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
           </p>
+          {site.emails.map((email) => (
+            <p key={email.address} className="site-footer-phone">
+              <a href={`mailto:${email.address}`}>{email.address}</a>
+            </p>
+          ))}
+          <p className="site-footer-copy">NSW Fencing Licence: {site.licenceNsw}</p>
         </div>
         <div className="site-footer-col">
           <p className="kicker">Services</p>
           <Link href="/colorbond-fencing/">Colorbond fencing</Link>
           <Link href="/colorbond-gates/">Colorbond gates</Link>
           <Link href="/colorbond-fence-extensions/">Fence extensions</Link>
-          <Link href="/get-a-quote/">Get a quote</Link>
+          <Link href="/colorbond-colours/">Colour chart</Link>
+          <Link href="/gallery/">Gallery</Link>
+          <Link href="/book-site-inspection/">Book a free site inspection</Link>
         </div>
         <div className="site-footer-col">
           <p className="kicker">Locations</p>
@@ -33,18 +41,19 @@ export function Footer() {
           <Link href="/brisbane/">Brisbane</Link>
           <Link href="/about/">About</Link>
           <Link href="/contact/">Contact</Link>
+          <Link href="/knowledge/">Knowledge centre</Link>
         </div>
         <div className="site-footer-col">
           <p className="kicker">Legal</p>
           <Link href="/privacy-policy/">Privacy policy</Link>
           <Link href="/terms-and-conditions/">Terms and conditions</Link>
-          <Link href="/knowledge/">Knowledge centre</Link>
+          <Link href="/search/">Search</Link>
         </div>
       </div>
       <div className="site-footer-legal">
         <div className="wrap">
           Colorbond is a trademark of BlueScope Steel Limited. Fencing.au is not a BlueScope company.
-          Product suitability, height and approvals depend on the individual property.
+          NSW Fencing Licence: {site.licenceNsw}. Product suitability, height and approvals depend on the individual property.
         </div>
       </div>
     </footer>

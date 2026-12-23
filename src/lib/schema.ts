@@ -3,12 +3,25 @@ import { site, siteUrl } from "@/data/site";
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     name: site.name,
     url: siteUrl(),
     telephone: site.phoneInternational,
+    email: site.emails.map((email) => email.address),
     areaServed: ["Sydney NSW", "Melbourne VIC", "Brisbane QLD"],
     description: site.description,
+    identifier: site.licenceNsw,
+  };
+}
+
+export function articleSchema(title: string, description: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: `${siteUrl()}${path}`,
+    publisher: { "@type": "Organization", name: site.name },
   };
 }
 

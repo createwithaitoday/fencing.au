@@ -39,6 +39,13 @@ export const pages: ContentPage[] = [
           "Fencing.au does not claim a public office or local staff in every suburb.",
         ],
       },
+      {
+        heading: "Business credentials",
+        body: [
+          "NSW Fencing Licence: 269038C. This licence is a New South Wales credential and is not presented as a Victorian or Queensland licence.",
+          "ABN 76 612 245 594. Enquiries can be sent to fencingsydney@gmail.com or colorbondfenceextensions@gmail.com.",
+        ],
+      },
     ],
     faqs: [
       {

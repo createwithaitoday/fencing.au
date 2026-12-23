@@ -1,5 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { AdminBookings } from "@/components/AdminBookings";
+import { listBookings } from "@/lib/bookings";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -35,6 +37,7 @@ export default async function Page({
   const leads = await Promise.all(
     files.map(async (file) => JSON.parse(await readFile(path.join(dir, file), "utf8"))),
   );
+  const bookings = await listBookings();
 
   return (
     <section className="wrap py-12">
@@ -48,6 +51,9 @@ export default async function Page({
           </article>
         ))}
       </div>
+      <h2 className="mt-12 text-4xl">Site inspections</h2>
+      <p className="mt-3">Weekday appointment slots are configured in the availability file. Cancelled times return to the available list.</p>
+      <AdminBookings bookings={bookings} adminKey={key} />
     </section>
   );
 }

@@ -22,8 +22,11 @@ export function PageHero({
           <p className="kicker">{kicker}</p>
           <h1 className="mt-3 max-w-3xl text-4xl md:text-6xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ink-soft)]">{text}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/get-a-quote/" className="btn btn-copper">
+          <div className="page-hero-actions mt-6 flex flex-wrap gap-3">
+            <Link href="/book-site-inspection/" className="btn btn-copper">
+              Book a free site inspection
+            </Link>
+            <Link href="/get-a-quote/" className="btn btn-line">
               Get a Quote
             </Link>
             <a href={`tel:${site.phoneTel}`} className="btn btn-line">
