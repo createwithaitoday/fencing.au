@@ -20,8 +20,8 @@ export const images = {
     alt: "Colorbond fence with a lattice extension above the sheet",
   },
   paleFence: {
-    src: "/images/fence-08.webp",
-    alt: "Light-coloured Colorbond fence in a residential garden",
+    src: "/images/gallery/colorbond-fence-10-result-result.webp",
+    alt: "Light-coloured Colorbond fence on a residential boundary",
   },
   gateLattice: {
     src: "/images/gate-04.webp",
@@ -33,19 +33,19 @@ export const images = {
   },
   gateDouble: {
     src: "/images/gate-double-04.webp",
-    alt: "Cream Colorbond double driveway gates on a residential driveway",
+    alt: "Cream Colorbond double driveway gates with two matching leaves",
   },
   gateMonument: {
-    src: "/images/gate-double-03.webp",
-    alt: "Monument Colorbond double gate beside a contemporary home",
+    src: "/images/gate-double-04.webp",
+    alt: "Cream Colorbond double driveway gates with two matching leaves",
   },
   louvre: {
-    src: "/images/extension-02.webp",
-    alt: "Colorbond fence with louvre extension panels above the sheet",
+    src: "/images/hero/louvre-extension.webp",
+    alt: "Surfmist Colorbond fence with louvre extension panels along a paved residential path",
   },
   slat: {
-    src: "/images/slat-extension-catalogue.webp",
-    alt: "Colorbond fence with horizontal slat extension panels",
+    src: "/images/hero/slat-extension.webp",
+    alt: "Colorbond fence with horizontal slat extension panels beside a landscaped garden",
   },
   lattice: {
     src: "/images/extension-20.webp",
@@ -64,8 +64,8 @@ export const images = {
     alt: "Completed cream Colorbond boundary fence beside a landscaped residential garden",
   },
   melbourne: {
-    src: "/images/fence-09.webp",
-    alt: "Residential Colorbond fencing with lattice top in front of a brick home",
+    src: "/images/hero/lattice-street.webp",
+    alt: "Colorbond fence with lattice top along a residential street frontage",
   },
   brisbane: {
     src: "/images/fence-10.webp",
@@ -81,11 +81,11 @@ export const images = {
   },
   homeGates: {
     src: "/images/gate-double-04.webp",
-    alt: "Cream Colorbond double driveway gates on a residential driveway",
+    alt: "Cream Colorbond double driveway gates with two matching leaves",
   },
   homeExtensions: {
-    src: "/images/home-extensions.webp",
-    alt: "Colorbond side fence and matching gate beside a brick home",
+    src: "/images/hero/slat-extension.webp",
+    alt: "Colorbond fence with horizontal slat extension panels beside a landscaped garden",
   },
   homeProduct: {
     src: "/images/hero-colorbond-fence.webp",
@@ -101,8 +101,8 @@ export const gallery = [
   images.gateDouble,
   images.gateLattice,
   {
-    src: "/images/gate-single-04.webp",
-    alt: "Monument Colorbond pedestrian gate beside a brick wall",
+    src: "/images/gallery/colorbond-single-gate-6.webp",
+    alt: "Monument Colorbond pedestrian gate beside a matching fence and brick wall",
   },
   images.louvre,
   images.slat,
@@ -128,7 +128,7 @@ export const gallery = [
     alt: "Long Colorbond fence run with lattice extension panels",
   },
   {
-    src: "/images/fence-06.webp",
-    alt: "Long Colorbond fence run through a planted residential garden",
+    src: "/images/fence-07.webp",
+    alt: "Long cream Colorbond fence run beside a landscaped residential garden",
   },
 ];

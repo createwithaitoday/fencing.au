@@ -14,8 +14,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "300mm Colorbond Fence Extensions",
     h1: "300mm Colorbond fence extensions",
     text: "A 300mm extension adds a modest increase in height. It is often chosen where a small privacy gain is enough and the existing fence can take the extra load.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence with extension panels",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence with louvre extension panels",
   },
   "600mm": {
     title: "600mm Colorbond Fence Extensions",
@@ -35,7 +35,7 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Installation",
     h1: "Colorbond fence extension installation",
     text: "Installation fits the post extensions over compatible existing posts, then the rail and insert. The fence usually does not need to be pulled apart, provided the existing structure is suitable.",
-    image: "/images/slat-extension-catalogue.webp",
+    image: "/images/hero/slat-extension.webp",
     alt: "Installed Colorbond fence with horizontal slat extension",
   },
   "post-profiles": {
@@ -56,8 +56,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Colours",
     h1: "Colorbond fence extension colours",
     text: "Extension kits are offered in the Colorbond colour range. Frame and infill can often be different colours. Confirm current colour availability when quoting, including any stocked-colour notes for particular panels.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence extension in a dark Colorbond colour",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence extension in a light Colorbond colour",
   },
   compatibility: {
     title: "Colorbond Fence Extension Compatibility",
@@ -70,7 +70,7 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Pricing",
     h1: "Colorbond fence extension pricing",
     text: "Supply-only catalogue starting prices are published for one panel kit. They are not an installed quotation. Freight, profile, colour, length and installation can change the final figure.",
-    image: "/images/slat-extension-catalogue.webp",
+    image: "/images/hero/slat-extension.webp",
     alt: "Installed Colorbond fence with horizontal slat extension",
   },
   faqs: {

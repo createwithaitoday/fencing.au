@@ -117,8 +117,8 @@ export const pages: ContentPage[] = [
     h1: "Colorbond fence installation, planned from the boundary out",
     answer:
       "Colorbond fence installation sets posts, rails and sheets along the agreed boundary, with gates added where required. The method depends on access, ground conditions, slope and whether an old fence must be removed.",
-    image: "/images/fence-03.webp",
-    alt: "Colorbond side fence beside a house",
+    image: "/images/fence-10.webp",
+    alt: "Colorbond side fence and matching gate beside a brick home",
     sections: [
       {
         heading: "What happens before installation",
@@ -336,8 +336,8 @@ export const pages: ContentPage[] = [
     h1: "Colorbond double gates for wider openings",
     answer:
       "A Colorbond double gate uses two leaves to create a wider opening than a pedestrian gate. It is used for vehicle or equipment access and should match the adjoining fence.",
-    image: "/images/gate-double-03.webp",
-    alt: "Colorbond double gate",
+    image: "/images/gate-double-04.webp",
+    alt: "Cream Colorbond double driveway gates with two matching leaves",
     sections: [
       {
         heading: "Quoting a double gate",
@@ -396,8 +396,8 @@ export const pages: ContentPage[] = [
     h1: "Colorbond fence extensions for extra height and privacy",
     answer:
       "A Colorbond fence extension adds height to a suitable existing Colorbond fence. The extension post slots over a compatible C-post, so the fence usually does not need to be pulled apart. Suitability depends on the existing fence.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence with louvre extensions",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence with louvre extensions along a paved residential path",
     sections: [
       {
         heading: "Four extension designs",
