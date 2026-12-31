@@ -1227,6 +1227,13 @@ body {
   font-size: 0.92rem;
 }
 
+.colour-card .colour-aliases,
+.colour-card .colour-search-terms {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
