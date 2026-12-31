@@ -32,6 +32,7 @@ export const searchCatalogue: SearchSection[] = [
         .filter((page) => page.path !== "/about/" && page.path !== "/colorbond-fence-colours/")
         .map((page) => ({ label: page.title, href: page.path, summary: page.description })),
       { label: "Gallery", href: "/gallery/" },
+      { label: "Videos", href: "/videos/", summary: "Colorbond fencing, gate and fence extension videos." },
       { label: "Get a quote", href: "/get-a-quote/" },
       { label: "Book a free site inspection", href: "/book-site-inspection/" },
     ],

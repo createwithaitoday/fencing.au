@@ -6,7 +6,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
+import { VideoGrid } from "@/components/YoutubeEmbed";
 import { extensionFacts, extensionStyles, postProfiles } from "@/data/extensions";
+import { diyKitPageVideoIds, videosByIds } from "@/data/videos";
 import { pageMetadata } from "@/lib/seo";
 
 const extras: Record<string, { title: string; h1: string; text: string; image: string; alt: string }> = {
@@ -14,8 +16,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "300mm Colorbond Fence Extensions",
     h1: "300mm Colorbond fence extensions",
     text: "A 300mm extension adds a modest increase in height. It is often chosen where a small privacy gain is enough and the existing fence can take the extra load.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence with extension panels",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence with louvre extension panels",
   },
   "600mm": {
     title: "600mm Colorbond Fence Extensions",
@@ -56,8 +58,8 @@ const extras: Record<string, { title: string; h1: string; text: string; image: s
     title: "Colorbond Fence Extension Colours",
     h1: "Colorbond fence extension colours",
     text: "Extension kits are offered in the Colorbond colour range. Frame and infill can often be different colours. Confirm current colour availability when quoting, including any stocked-colour notes for particular panels.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence extension in a dark Colorbond colour",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence extension in a light Colorbond colour",
   },
   compatibility: {
     title: "Colorbond Fence Extension Compatibility",
@@ -147,6 +149,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {extensionFacts.kitContents}
         </p>
         <p>{extensionFacts.fitNote}</p>
+        {slug === "diy-kits" ? (
+          <>
+            <h2 className="text-3xl">Colorbond fence extension installation video</h2>
+            <p>
+              This video shows how a Colorbond fence extension is fitted and what comes in a DIY extension kit.
+              The existing fence, post profile and site can still need a different approach.
+            </p>
+            <VideoGrid videos={videosByIds(diyKitPageVideoIds)} />
+            <p>
+              <Link href="/videos/">See all Colorbond fencing videos</Link>
+            </p>
+          </>
+        ) : null}
         {slug === "post-profiles" ? (
           <ul>
             {postProfiles.map((profile) => (

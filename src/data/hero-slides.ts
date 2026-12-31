@@ -17,7 +17,7 @@ export const heroSlides = [
   },
   {
     src: "/images/hero/louvre-extension.webp",
-    alt: "Colorbond fence with louvre extension panels along a paved residential path",
+    alt: "Surfmist Colorbond fence with louvre extension panels along a paved residential path",
   },
   {
     src: "/images/fence-01.webp",

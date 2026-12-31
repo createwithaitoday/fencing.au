@@ -57,8 +57,8 @@ const featuredColours = colours.filter((colour) => colour.official).slice(0, 12)
 
 const catalogueCopy: Record<string, { image: string; alt: string; text: string }> = {
   louvre: {
-    image: "/images/extension-02.webp",
-    alt: "Monument Colorbond fence with louvre extension panels",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Surfmist Colorbond fence with louvre extension panels along a paved residential path",
     text: "Angled blades add height while leaving some airflow.",
   },
   slat: {

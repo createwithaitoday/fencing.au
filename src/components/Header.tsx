@@ -39,8 +39,12 @@ export function Header() {
         <div className="wrap site-topbar-inner">
           <p>Australian Colorbond fencing specialists</p>
           <p>{licenceText()}</p>
-          <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-          <Link href="/book-site-inspection/">Book inspection</Link>
+          <div className="site-topbar-actions">
+            <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+            <Link href="/contact/?mode=quick">Quick Contact</Link>
+            <Link href="/contact/?mode=detailed">Detailed Contact</Link>
+            <Link href="/book-site-inspection/">Book inspection</Link>
+          </div>
         </div>
       </div>
       <div className="site-brandbar">
@@ -103,6 +107,7 @@ export function Header() {
           </div>
           <Link href="/colorbond-colours/">Colour Chart</Link>
           <Link href="/gallery/">Gallery</Link>
+          <Link href="/videos/">Videos</Link>
           <Link href="/locations/">Locations</Link>
           <Link href="/knowledge/">Knowledge</Link>
           <Link href="/about/">About</Link>
@@ -119,6 +124,7 @@ export function Header() {
             <Link href="/colorbond-fence-extensions/" onClick={() => setOpen(false)}>Fence Extensions</Link>
             <Link href="/colorbond-colours/" onClick={() => setOpen(false)}>Colour Chart</Link>
             <Link href="/gallery/" onClick={() => setOpen(false)}>Gallery</Link>
+            <Link href="/videos/" onClick={() => setOpen(false)}>Videos</Link>
             <Link href="/locations/" onClick={() => setOpen(false)}>Locations</Link>
             <Link href="/knowledge/" onClick={() => setOpen(false)}>Knowledge Centre</Link>
             <Link href="/about/" onClick={() => setOpen(false)}>About</Link>

@@ -40,6 +40,15 @@ export function searchSite(query: string): SearchHit[] {
     });
   }
 
+  if (/video|youtube/.test(q)) {
+    hits.unshift({
+      title: "Colorbond fencing videos",
+      href: "/videos/",
+      summary: "Watch Colorbond fencing, gate and fence extension videos.",
+      group: "Services",
+    });
+  }
+
   if (/high|height/.test(q) && /fence|boundary/.test(q)) {
     hits.unshift({
       title: "Fence height and extensions",

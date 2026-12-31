@@ -19,7 +19,7 @@ export default function Page() {
       <PageHero
         kicker="Colour chart"
         title="Colorbond fencing colour chart"
-        text="Official BlueScope names are shown first. Supplier terms, historical names and common search variations are listed on each colour page and are not presented as official colour names."
+        text="Official BlueScope names are shown first. Alternative names, supplier terms, historical names and common search variations are listed on this chart and on each colour page, and are not presented as official colour names."
         image="/images/hero-colorbond-fence.webp"
         alt="Close view of Colorbond fence sheeting"
       />

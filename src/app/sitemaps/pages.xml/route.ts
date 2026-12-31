@@ -10,6 +10,7 @@ export function GET() {
     "/get-a-quote/",
     "/locations/",
     "/gallery/",
+    "/videos/",
     "/search/",
     "/book-site-inspection/",
     "/colorbond-colours/",

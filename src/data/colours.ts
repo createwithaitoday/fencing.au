@@ -197,7 +197,7 @@ export const colours: ColourRecord[] = [
     officialAliases: ["Willow"],
     supplierTerms: ["rivergum", "dark green"],
     searchTerms: ["wilderness fence"],
-    spellingVariants: ["wilderness", "wildemess"],
+    spellingVariants: ["wilderness", "wildemess", "rivergum"],
     summary: "Wilderness is a dark green Colorbond steel colour with a bushland character.",
     appearance: "It is a deep muted green, darker than Pale Eucalypt.",
     combinations: "Wilderness pairs with brick, timber tones and dense planting.",
@@ -212,8 +212,8 @@ export const colours: ColourRecord[] = [
     range: "fencing-core",
     hex: "#e9dcbf",
     officialAliases: [],
-    supplierTerms: ["primrose", "classic cream"],
-    searchTerms: ["domain fence", "colorbond domain"],
+    supplierTerms: ["primrose", "classic cream", "smooth cream", "yellow cream"],
+    searchTerms: ["domain fence", "colorbond domain", "primrose", "smooth cream", "yellow cream"],
     spellingVariants: ["domain", "domain colour"],
     summary: "Domain is an official Colorbond steel fencing colour in the current core fencing range.",
     appearance: "It is a light cream. Suppliers often discuss Domain alongside Classic Cream and Primrose, which are separate names.",
@@ -331,8 +331,8 @@ export const colours: ColourRecord[] = [
     range: "fencing-secondary",
     hex: "#5e2c2b",
     officialAliases: ["Red Oak"],
-    supplierTerms: ["heritage red", "red"],
-    searchTerms: ["manor red fence"],
+    supplierTerms: ["heritage red", "red", "indian red"],
+    searchTerms: ["manor red fence", "indian red"],
     spellingVariants: ["manor red", "manorred"],
     summary: "Manor Red is an official Colorbond steel colour and a secondary fencing colour.",
     appearance: "It is a deep earthy red.",
@@ -348,8 +348,8 @@ export const colours: ColourRecord[] = [
     range: "fencing-secondary",
     hex: "#888b8a",
     officialAliases: [],
-    supplierTerms: ["armour grey", "haze"],
-    searchTerms: ["windspray fence"],
+    supplierTerms: ["armour grey", "haze", "armour", "grey haze"],
+    searchTerms: ["windspray fence", "armour", "grey haze"],
     spellingVariants: ["windspray", "wind spray"],
     summary: "Windspray is an official Colorbond steel colour and a secondary fencing colour.",
     appearance: "It is a mid cool grey.",
@@ -399,8 +399,8 @@ export const colours: ColourRecord[] = [
     range: "colorbond-range",
     hex: "#e9dcbf",
     officialAliases: [],
-    supplierTerms: ["primrose", "smooth cream"],
-    searchTerms: ["classic cream fence", "primrose fence"],
+    supplierTerms: ["primrose", "smooth cream", "domain", "yellow cream", "primrose family"],
+    searchTerms: ["classic cream fence", "primrose fence", "yellow cream", "domain"],
     spellingVariants: ["classic cream", "classiccream"],
     summary: "Classic Cream is an official Colorbond steel colour in the broader Colorbond range. It is not listed in the current core fencing set, which uses Domain for a similar cream.",
     appearance: "It is a warm traditional cream.",
@@ -448,6 +448,30 @@ export const colours: ColourRecord[] = [
 
 export const colourDisclaimer =
   "Screen colours are indicative only. Confirm the current Colorbond steel colour range and availability when requesting a quotation. Official colour names belong to BlueScope. Supplier terms and search variations are listed separately and are not official colour names.";
+
+function uniqueTerms(terms: string[], exclude: string[] = []) {
+  const seen = new Set(exclude.map((term) => term.trim().toLowerCase()).filter(Boolean));
+  const result: string[] = [];
+  for (const term of terms) {
+    const value = term.trim();
+    const key = value.toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    result.push(value);
+  }
+  return result;
+}
+
+export function colourAlternativeNames(colour: ColourRecord) {
+  return uniqueTerms(
+    [...colour.officialAliases, ...colour.supplierTerms, ...colour.spellingVariants],
+    [colour.name, colour.slug.replace(/-/g, " ")],
+  );
+}
+
+export function colourSearchVariations(colour: ColourRecord) {
+  return uniqueTerms(colour.searchTerms, [colour.name, ...colourAlternativeNames(colour)]);
+}
 
 export function getColour(slug: string) {
   return colours.find((colour) => colour.slug === slug);

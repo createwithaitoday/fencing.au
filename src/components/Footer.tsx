@@ -24,6 +24,13 @@ export function Footer() {
           ))}
           <p className="site-footer-copy">Jye Fulton</p>
           <p className="site-footer-copy">{licenceText()}</p>
+          <nav className="site-footer-social" aria-label="Social">
+            {site.social.map((item) => (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
         <div className="site-footer-col">
           <p className="kicker">Services</p>
@@ -32,6 +39,7 @@ export function Footer() {
           <Link href="/colorbond-fence-extensions/">Fence extensions</Link>
           <Link href="/colorbond-colours/">Colour chart</Link>
           <Link href="/gallery/">Gallery</Link>
+          <Link href="/videos/">Videos</Link>
           <Link href="/book-site-inspection/">Book a free site inspection</Link>
         </div>
         <div className="site-footer-col">
