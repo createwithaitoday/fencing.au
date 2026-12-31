@@ -5,7 +5,7 @@ export type YoutubeChannel = {
   channelId: string;
 };
 
-export type VideoTopic = "fencing" | "gates" | "extensions" | "projects";
+export type VideoTopic = "installation" | "gates" | "extensions" | "projects";
 
 export type YoutubeVideo = {
   id: string;

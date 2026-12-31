@@ -62,8 +62,8 @@ const catalogueCopy: Record<string, { image: string; alt: string; text: string }
     text: "Angled blades add height while leaving some airflow.",
   },
   slat: {
-    image: "/images/hero/slat-extension.webp",
-    alt: "Colorbond fence with horizontal slat extension panels beside a landscaped garden",
+    image: "/images/slat-extension-catalogue.webp",
+    alt: "Colorbond fence with horizontal slat extension panels",
     text: "A contemporary horizontal line above the existing sheet.",
   },
   lattice: {

@@ -44,8 +44,8 @@ export const images = {
     alt: "Surfmist Colorbond fence with louvre extension panels along a paved residential path",
   },
   slat: {
-    src: "/images/hero/slat-extension.webp",
-    alt: "Colorbond fence with horizontal slat extension panels beside a landscaped garden",
+    src: "/images/slat-extension-catalogue.webp",
+    alt: "Colorbond fence with horizontal slat extension panels",
   },
   lattice: {
     src: "/images/extension-20.webp",
@@ -84,8 +84,8 @@ export const images = {
     alt: "Cream Colorbond double driveway gates with two matching leaves",
   },
   homeExtensions: {
-    src: "/images/hero/slat-extension.webp",
-    alt: "Colorbond fence with horizontal slat extension panels beside a landscaped garden",
+    src: "/images/home-extensions.webp",
+    alt: "Colorbond side fence and matching gate beside a brick home",
   },
   homeProduct: {
     src: "/images/hero-colorbond-fence.webp",
