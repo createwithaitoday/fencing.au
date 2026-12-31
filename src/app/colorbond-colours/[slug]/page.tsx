@@ -59,7 +59,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <p>Official name: {colour.official ? colour.name : "None. This page records a search variation only."}</p>
         <p>Official alternative or historical names: {colour.officialAliases.join(", ") || "None recorded."}</p>
         <p>Supplier or customer terms: {colour.supplierTerms.join(", ") || "None recorded."}</p>
-        <p>Spelling and search variations: {colour.spellingVariants.join(", ")}.</p>
+        <p>Spelling variations: {colour.spellingVariants.join(", ") || "None recorded."}.</p>
+        <p>Common search variations: {colour.searchTerms.join(", ") || "None recorded."}.</p>
         <h2>Colour combinations</h2>
         <p>{colour.combinations}</p>
         <h2>Property suitability</h2>
