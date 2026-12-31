@@ -32,6 +32,7 @@ export function Footer() {
           <Link href="/colorbond-fence-extensions/">Fence extensions</Link>
           <Link href="/colorbond-colours/">Colour chart</Link>
           <Link href="/gallery/">Gallery</Link>
+          <Link href="/videos/">Videos</Link>
           <Link href="/book-site-inspection/">Book a free site inspection</Link>
         </div>
         <div className="site-footer-col">

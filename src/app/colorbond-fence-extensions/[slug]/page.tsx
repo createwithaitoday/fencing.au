@@ -6,7 +6,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
+import { VideoGrid } from "@/components/YoutubeEmbed";
 import { extensionFacts, extensionStyles, postProfiles } from "@/data/extensions";
+import { diyKitPageVideoIds, videosByIds } from "@/data/videos";
 import { pageMetadata } from "@/lib/seo";
 
 const extras: Record<string, { title: string; h1: string; text: string; image: string; alt: string }> = {
@@ -147,6 +149,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {extensionFacts.kitContents}
         </p>
         <p>{extensionFacts.fitNote}</p>
+        {slug === "diy-kits" ? (
+          <>
+            <h2 className="text-3xl">Colorbond fence extension installation video</h2>
+            <p>
+              This video shows how a Colorbond fence extension is fitted and what comes in a DIY extension kit.
+              The existing fence, post profile and site can still need a different approach.
+            </p>
+            <VideoGrid videos={videosByIds(diyKitPageVideoIds)} />
+            <p>
+              <Link href="/videos/">See all Colorbond fencing videos</Link>
+            </p>
+          </>
+        ) : null}
         {slug === "post-profiles" ? (
           <ul>
             {postProfiles.map((profile) => (

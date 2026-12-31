@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/melbourne/",
     "/brisbane/",
     "/gallery/",
+    "/videos/",
     "/search/",
     "/book-site-inspection/",
     "/colorbond-colours/",
