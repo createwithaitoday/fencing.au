@@ -1,9 +1,11 @@
-import { readdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const dir = path.join(process.cwd(), "public", "images", "gallery");
 const files = readdirSync(dir).filter((name) => name.endsWith(".webp"));
-const skip = /laser-cut|timber|pool|logo|kitinsegments|happy|mascot|aluminium-slat|colorbond-fence-8|colorbond-fence-94|colorbond-fence-88|colorbond-fence-78|fence-04/;
+const skip =
+  /laser-cut|timber|pool|logo|kitinsegments|happy|mascot|aluminium-slat|colorbond-fence-8|colorbond-fence-94|colorbond-fence-88|colorbond-fence-78|fence-04|black-flat-top|colorbond-fence-7\.webp|colorbond-fencing-10-result|^double-gate\.webp$|colorbond-fence-12-result|colorbond-gate-2-copy|colorbond-fencing-7\.webp|colorbond-fence-101-result-1-result|colorbond-fencing-84\.webp|colorbond-fencing-95-result|^fence-06\.webp$|^fence-08\.webp$|^fence-11\.webp$|^gate-single-04\.webp$|architectural-drawing|colorbondsinglegatekit|^gate-single-02\.webp$|package-picture|colorbond-fencing-1\.webp|colorbond-fencing-2\.webp|colorbond-fencing-4\.webp|colorbond-fencing-81\.webp|^colorbond-fence-77\.webp$|colorbond-fence-93-result-result|colorbond-fence-height-extension-3\.webp|colorbond-fence-height-extension-45-result|colorbond-fence-height-extension-51|colorbond-single-gate-copy|colorbondfence-9-result-result|^extension-11\.webp$|^gate-louvre\.webp$|^lattice-gate-3\.webp$/;
 
 function categories(name) {
   const cats = ["Completed projects", "Residential fencing"];
@@ -36,8 +38,30 @@ function captionFor(name) {
   return "Completed Colorbond residential fence";
 }
 
-const items = files
-  .filter((name) => !skip.test(name))
+function fileHash(name) {
+  return createHash("sha256").update(readFileSync(path.join(dir, name))).digest("hex");
+}
+
+function keepScore(name) {
+  let score = 0;
+  if (/^(fence|gate|extension)-\d/.test(name)) score += 40;
+  if (!/all-fencing-images|optimized-www|copy|result-result|edited-edited/.test(name)) score += 20;
+  if (!/result/.test(name)) score += 8;
+  score += Math.min(readFileSync(path.join(dir, name)).length / 50000, 20);
+  return score;
+}
+
+const uniqueByHash = new Map();
+for (const name of files.filter((item) => !skip.test(item)).sort()) {
+  const hash = fileHash(name);
+  const current = uniqueByHash.get(hash);
+  if (!current || keepScore(name) > keepScore(current)) {
+    uniqueByHash.set(hash, name);
+  }
+}
+
+const items = [...uniqueByHash.values()]
+  .sort()
   .map((name) => {
     const caption = captionFor(name);
     return {

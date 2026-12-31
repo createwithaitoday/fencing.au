@@ -4,8 +4,8 @@ export const extensionStyles = [
     name: "Louvre",
     summary:
       "Angled louvre blades add height while allowing some airflow. Louvre inserts are aluminium components used as part of a Colorbond fence extension.",
-    image: "/images/extension-02.webp",
-    alt: "Colorbond fence with louvre extension panels",
+    image: "/images/hero/louvre-extension.webp",
+    alt: "Colorbond fence with louvre extension panels along a paved residential path",
     from300: 211,
     from600: 306,
   },
@@ -14,8 +14,8 @@ export const extensionStyles = [
     name: "Horizontal slat",
     summary:
       "Horizontal slat extensions give a contemporary line above an existing Colorbond fence. The slat insert is an aluminium component within the Colorbond extension system.",
-    image: "/images/slat-extension-catalogue.webp",
-    alt: "Colorbond fence with horizontal slat extensions",
+    image: "/images/hero/slat-extension.webp",
+    alt: "Colorbond fence with horizontal slat extensions beside a landscaped garden",
     from300: 189,
     from600: 370,
   },
