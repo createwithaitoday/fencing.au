@@ -39,8 +39,12 @@ export function Header() {
         <div className="wrap site-topbar-inner">
           <p>Australian Colorbond fencing specialists</p>
           <p>{licenceText()}</p>
-          <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-          <Link href="/book-site-inspection/">Book inspection</Link>
+          <div className="site-topbar-actions">
+            <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+            <Link href="/contact/?mode=quick">Quick Contact</Link>
+            <Link href="/contact/?mode=detailed">Detailed Contact</Link>
+            <Link href="/book-site-inspection/">Book inspection</Link>
+          </div>
         </div>
       </div>
       <div className="site-brandbar">

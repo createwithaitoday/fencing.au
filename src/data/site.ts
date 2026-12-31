@@ -30,6 +30,13 @@ export const site = {
   marketChoice: "Melbourne, Brisbane or Sydney",
   futureMarkets: ["Adelaide", "Perth", "Canberra", "Gold Coast", "Newcastle", "Wollongong"],
   services: ["Colorbond fencing", "Colorbond gates", "Colorbond fence extensions"],
+  social: [
+    { label: "YouTube", href: "https://www.youtube.com/@ColorbondFenceExtensions" },
+    { label: "LinkedIn", href: "http://www.linkedin.com/pub/jye-fulton/57/623/472" },
+    { label: "Google My Business", href: "https://www.google.com/maps/search/?api=1&query=Fencing+Sydney" },
+    { label: "WhatsApp", href: "https://wa.me/61421233434" },
+    { label: "X", href: "https://x.com/fencingsydney" },
+  ],
 } as const;
 
 export function siteUrl() {
