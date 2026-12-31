@@ -7,8 +7,10 @@ import { extensionStyles, postProfiles } from "@/data/extensions";
 const services = [
   "New Colorbond fencing",
   "Colorbond fence replacement",
+  "Colorbond fence repair",
   "Colorbond pedestrian gate",
   "Colorbond double gate",
+  "Colorbond gate repair",
   "Colorbond fence extension",
   "Fence and gate package",
   "Other Colorbond fencing enquiry",
