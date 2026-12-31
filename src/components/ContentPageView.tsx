@@ -5,10 +5,22 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageEmail } from "@/components/PageEmail";
 import { PageHero } from "@/components/PageHero";
+import { VideoGrid } from "@/components/YoutubeEmbed";
 import type { ContentPage } from "@/data/pages";
+import type { YoutubeVideo } from "@/data/videos";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
-export function ContentPageView({ page }: { page: ContentPage }) {
+export function ContentPageView({
+  page,
+  videos,
+  videosHeading,
+  videosIntro,
+}: {
+  page: ContentPage;
+  videos?: YoutubeVideo[];
+  videosHeading?: string;
+  videosIntro?: string;
+}) {
   const crumbs = [
     { name: "Home", path: "/" },
     { name: page.h1, path: page.path },
@@ -33,6 +45,16 @@ export function ContentPageView({ page }: { page: ContentPage }) {
             ))}
           </section>
         ))}
+        {videos?.length ? (
+          <section>
+            <h2 className="text-3xl">{videosHeading || "Installation videos"}</h2>
+            {videosIntro ? <p>{videosIntro}</p> : null}
+            <VideoGrid videos={videos} />
+            <p>
+              <Link href="/videos/">See all Colorbond fencing videos</Link>
+            </p>
+          </section>
+        ) : null}
         <h2 className="text-3xl">Related pages</h2>
         <ul>
           {page.links.map((link) => (
