@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { SearchMegaMenu } from "@/components/SearchMegaMenu";
-import { licenceText, site } from "@/data/site";
+import { abnText, licenceText, site } from "@/data/site";
 
 const fencingLinks = [
   ["Colorbond fencing", "/colorbond-fencing/"],
@@ -39,6 +39,7 @@ export function Header() {
         <div className="wrap site-topbar-inner">
           <p>Australian Colorbond fencing specialists</p>
           <p>{licenceText()}</p>
+          <p className="site-topbar-abn">{abnText()}</p>
           <div className="site-topbar-actions">
             <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
             <Link href="/contact/?mode=quick">Quick Contact</Link>
