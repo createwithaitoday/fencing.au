@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { licenceText, site } from "@/data/site";
+import { abnText, licenceText, site } from "@/data/site";
 
 export function Footer() {
   return (
@@ -24,6 +24,7 @@ export function Footer() {
           ))}
           <p className="site-footer-copy">Jye Fulton</p>
           <p className="site-footer-copy">{licenceText()}</p>
+          <p className="site-footer-copy">{abnText()}</p>
           <nav className="site-footer-social" aria-label="Social">
             {site.social.map((item) => (
               <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">

@@ -240,6 +240,10 @@ img {
   margin: 0;
 }
 
+.site-topbar-abn {
+  white-space: nowrap;
+}
+
 .site-topbar-actions {
   display: flex;
   flex: 1 1 16rem;
@@ -987,6 +991,11 @@ img {
 @media (max-width: 979px) {
   .site-topbar-inner p {
     display: none;
+  }
+
+  .site-topbar-inner .site-topbar-abn {
+    display: block;
+    flex: 1 1 100%;
   }
 
   .site-topbar-actions {

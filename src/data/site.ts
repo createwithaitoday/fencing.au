@@ -47,6 +47,10 @@ export function licenceText() {
   return `${site.licenceLabel}: ${site.licenceNsw}`;
 }
 
+export function abnText() {
+  return "ABN Colorbond Fencing 76612245594";
+}
+
 function emailByAddress(address: string) {
   return site.emails.find((email) => email.address === address) || site.emails[0];
 }
